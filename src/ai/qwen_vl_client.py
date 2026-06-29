@@ -37,22 +37,80 @@ def _load_dotenv_if_available() -> None:
 
 
 def redact_secret(text: Any) -> str:
-    """Remove key-like tokens from text before it reaches logs or UI."""
+    """在错误信息进入日志或界面前隐藏密钥。"""
     value = "" if text is None else str(text)
-    env_key = os.getenv("DASHSCOPE_API_KEY", "")
-    if env_key:
-        value = value.replace(env_key, "sk-***")
-    return re.sub(r"sk-[A-Za-z0-9._-]{8,}", "sk-***", value)
 
+    secret_values: list[str] = []
+
+    env_key = os.getenv("DASHSCOPE_API_KEY", "").strip()
+    if env_key:
+        secret_values.append(env_key)
+
+    try:
+        import streamlit as st
+
+        streamlit_key = str(
+            st.secrets.get("DASHSCOPE_API_KEY", "")
+        ).strip()
+
+        if streamlit_key:
+            secret_values.append(streamlit_key)
+    except Exception:
+        pass
+
+    for secret in secret_values:
+        value = value.replace(secret, "sk-***")
+
+    return re.sub(
+        r"sk-[A-Za-z0-9._-]{8,}",
+        "sk-***",
+        value,
+    )
 
 def get_dashscope_key() -> str:
+    """同时从本地 .env 和 Streamlit Cloud Secrets 读取 API Key。"""
     _load_dotenv_if_available()
-    key = os.getenv("DASHSCOPE_API_KEY")
+
+    # 1. 优先读取本地环境变量或 .env
+    key = os.getenv("DASHSCOPE_API_KEY", "").strip()
+
+    if key:
+        return key
+
+    # 2. 云端部署时读取 Streamlit Secrets
+    try:
+        import streamlit as st
+
+        key = str(st.secrets.get("DASHSCOPE_API_KEY", "")).strip()
+    except (FileNotFoundError, KeyError, RuntimeError):
+        key = ""
+    except Exception:
+        key = ""
+
     if not key:
         raise MissingDashScopeAPIKey(
-            "缺少 DASHSCOPE_API_KEY。请只在项目根目录 .env 中配置后再运行 AI 识别任务。"
+            "缺少 DASHSCOPE_API_KEY。"
+            "本地运行时请在项目根目录 .env 中配置；"
+            "Streamlit Cloud 部署时请在应用 Secrets 中配置。"
         )
+
     return key
+
+def get_config_value(name: str, default: str) -> str:
+    """从环境变量或 Streamlit Secrets 读取普通配置。"""
+    value = os.getenv(name, "").strip()
+
+    if value:
+        return value
+
+    try:
+        import streamlit as st
+
+        value = str(st.secrets.get(name, "")).strip()
+    except Exception:
+        value = ""
+
+    return value or default
 
 
 def _image_to_data_url(image_path: str | Path, max_edge: int = MAX_IMAGE_EDGE) -> str:
@@ -89,9 +147,22 @@ class QwenVLClient:
     @classmethod
     def from_env(cls) -> "QwenVLClient":
         key = get_dashscope_key()
-        base_url = os.getenv("DASHSCOPE_BASE_URL", DEFAULT_BASE_URL)
-        model_name = os.getenv("DASHSCOPE_MODEL", DEFAULT_MODEL)
-        return cls(api_key=key, base_url=base_url, model_name=model_name)
+
+        base_url = get_config_value(
+            "DASHSCOPE_BASE_URL",
+            DEFAULT_BASE_URL,
+        )
+
+        model_name = get_config_value(
+            "DASHSCOPE_MODEL",
+            DEFAULT_MODEL,
+        )
+
+        return cls(
+            api_key=key,
+            base_url=base_url,
+            model_name=model_name,
+        )
 
     @property
     def client(self):
