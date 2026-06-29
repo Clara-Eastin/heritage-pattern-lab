@@ -1,0 +1,542 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from src.data.bootstrap import load_project_frames
+from src.data.image_provenance import (
+    has_image_backed_features,
+    has_verified_pattern_crop,
+    is_generated_or_reference_image,
+    resolve_trusted_image_path,
+)
+from src.data.motif_sources import local_crop_path, reference_for_family
+from src.visualization.labels import zh_frame
+
+
+ROOT = Path(__file__).resolve().parents[2]
+UNCERTAIN_MOTIF = "无可确认装饰纹样"
+
+
+def load_css() -> None:
+    css_path = ROOT / "assets" / "styles.css"
+    if css_path.exists():
+        st.markdown(f"<style>{css_path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+
+
+def _database_signature() -> int:
+    db_path = ROOT / "database" / "heritage_patterns.db"
+    if not db_path.exists():
+        return 0
+    return db_path.stat().st_mtime_ns
+
+
+@st.cache_data(show_spinner=False)
+def _cached_frames_for_signature(signature: int) -> dict[str, pd.DataFrame]:
+    return load_project_frames()
+
+
+def cached_frames() -> dict[str, pd.DataFrame]:
+    return _cached_frames_for_signature(_database_signature())
+
+
+def merged_frame(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    return frames["merged"].copy()
+
+
+def metric_card(label: str, value: str, caption: str = "") -> None:
+    st.markdown(
+        f"""
+        <div class="metric-card">
+          <div class="metric-value">{value}</div>
+          <div class="metric-label">{label}</div>
+          <div class="small-caption">{caption}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _ordered_unique(frame: pd.DataFrame, column: str) -> list[str]:
+    if column not in frame.columns:
+        return []
+    values = [str(v).strip() for v in frame[column].dropna().tolist() if str(v).strip()]
+    return list(dict.fromkeys(values))
+
+
+
+def _compute_filter_options() -> tuple[list[str], list[str]]:
+    """从完整数据库计算筛选选项。仅被 _ensure_filter_options 调用一次。"""
+    frames = _cached_frames_for_signature(_database_signature())
+    full = frames["merged"]
+
+    dynasty_options: list[str] = []
+    if "dynasty_group" in full.columns:
+        raw_dyn = full["dynasty_group"].fillna("未知").astype(str)
+        # 合并"待考"→"未知"
+        raw_dyn = raw_dyn.replace("待考", "未知")
+        dynasty_options = sorted(raw_dyn.unique().tolist())
+
+    motif_options: list[str] = []
+    if "ai_primary_motif" in full.columns:
+        raw = full["ai_primary_motif"].fillna("").astype(str)
+        motif_options = sorted(raw.unique().tolist())
+    if not motif_options and "motif_family" in full.columns:
+        raw = full["motif_family"].fillna("").astype(str)
+        motif_options = sorted(raw.unique().tolist())
+    motif_options = [
+        m for m in motif_options
+        if m and m not in ("nan", "", "无可确认装饰纹样", "其他/未识别")
+    ]
+    return dynasty_options, motif_options
+
+
+def standardize_dynasty(df: pd.DataFrame) -> pd.DataFrame:
+    """合并'待考'→'未知'，确保 dynasty_group 中无'待考'。"""
+    if "dynasty_group" in df.columns:
+        df = df.copy()
+        df["dynasty_group"] = df["dynasty_group"].fillna("未知").astype(str).replace("待考", "未知")
+    return df
+
+
+def standardize_motif_label(df: pd.DataFrame) -> pd.DataFrame:
+    """确保纹样标签不为空：AI标签(含'其他/未识别') → motif_family → '无图像数据'兜底。"""
+    df = df.copy()
+    motif_col = None
+    for col in ["ai_primary_motif", "motif_family"]:
+        if col in df.columns:
+            motif_col = col
+            break
+
+    if motif_col:
+        df["display_motif"] = df[motif_col].fillna("").astype(str)
+        # 仅清除真正无意义的占位值，"其他/未识别"是AI合法输出，保留
+        invalid = {"", "nan", "无可确认装饰纹样"}
+        mask_invalid = df["display_motif"].isin(invalid)
+        # 尝试从 ai_motif_labels 取第一个有效标签
+        if "ai_motif_labels" in df.columns:
+            for idx in df[mask_invalid].index:
+                labels_str = str(df.at[idx, "ai_motif_labels"] or "")
+                parts = [p.strip() for p in labels_str.replace("、", ",").split(",") if p.strip()]
+                valid = [p for p in parts if p not in invalid]
+                if valid:
+                    df.at[idx, "display_motif"] = valid[0]
+                    mask_invalid[idx] = False
+        df.loc[mask_invalid, "display_motif"] = "无图像数据"
+    else:
+        df["display_motif"] = "无图像数据"
+    return df
+
+
+# ═══════════════════════════════════════════════════════════
+# 全局筛选状态（st.cache_resource 单例，跨所有页面共享）
+# ═══════════════════════════════════════════════════════════
+
+@st.cache_resource
+def _global_filter_state() -> dict:
+    """返回跨页面共享的筛选状态 dict。st.cache_resource 确保所有页面拿到同一个对象。"""
+    return {"dynasties": [], "motifs": [], "options_loaded": False}
+
+
+def _ensure_filter_options() -> None:
+    """确保筛选选项已计算并缓存（只跑一次）。"""
+    state = _global_filter_state()
+    if state["options_loaded"]:
+        return
+    d, m = _compute_filter_options()
+    st.session_state._filter_dynasty_options = d
+    st.session_state._filter_motif_options = m
+    state["options_loaded"] = True
+
+
+def sidebar_filters(
+    merged: pd.DataFrame,
+    key_prefix: str = "global",
+    return_context: bool = False,
+) -> pd.DataFrame | tuple[pd.DataFrame, dict[str, object]]:
+    """全局筛选器 — 所有页面侧边栏渲染。
+
+    使用 st.cache_resource 单例存储选中值，彻底解决跨页面丢失。
+    """
+    merged = standardize_dynasty(merged)
+    _ensure_filter_options()
+    state = _global_filter_state()
+
+    st.sidebar.markdown("### 全局筛选")
+    st.sidebar.caption("选择后所有页面自动沿用，无需重复筛选。")
+
+    # 每页面用独立的 widget key，从共享 state 初始化
+    dk = f"{key_prefix}_dynasty"
+    mk = f"{key_prefix}_motif"
+    if dk not in st.session_state:
+        st.session_state[dk] = list(state["dynasties"])
+    if mk not in st.session_state:
+        st.session_state[mk] = list(state["motifs"])
+
+    st.sidebar.multiselect(
+        "朝代/时期",
+        options=st.session_state._filter_dynasty_options,
+        key=dk,
+        help="选择要分析的朝代或历史时期",
+    )
+    st.sidebar.multiselect(
+        "AI 纹样类别",
+        options=st.session_state._filter_motif_options,
+        key=mk,
+        help="选择 AI 识别的纹样类别",
+    )
+
+    # widget → 共享 state
+    state["dynasties"] = list(st.session_state.get(dk, []))
+    state["motifs"] = list(st.session_state.get(mk, []))
+
+    if st.sidebar.button("清空全部筛选"):
+        state["dynasties"] = []
+        state["motifs"] = []
+        st.session_state[dk] = []
+        st.session_state[mk] = []
+        st.rerun()
+
+    # 应用筛选（使用共享 state）
+    filtered = merged.copy()
+    sd = state["dynasties"]
+    sm = state["motifs"]
+
+    if sd and "dynasty_group" in filtered.columns:
+        filtered = filtered[filtered["dynasty_group"].isin(sd)]
+
+    if sm:
+        motif_col = next(
+            (c for c in ["ai_primary_motif", "motif_family"] if c in filtered.columns),
+            None,
+        )
+        if motif_col:
+            filtered = filtered[filtered[motif_col].astype(str).isin(sm)]
+
+    st.sidebar.caption(f"当前筛选记录：{len(filtered)} 件")
+    context: dict[str, object] = {}
+    return (filtered, context) if return_context else filtered
+
+
+def artifact_options(frame: pd.DataFrame) -> list[str]:
+    return [
+        f"{row.artifact_id} | {row.artifact_name} | {row.dynasty_group}"
+        for row in frame[["artifact_id", "artifact_name", "dynasty_group"]].itertuples(index=False)
+    ]
+
+
+def selected_artifact(frame: pd.DataFrame, label: str = "选择文物样本", key: str = "artifact") -> pd.Series | None:
+    if frame.empty:
+        st.info("当前筛选条件下没有样本，请调整左侧条件。", icon=":material/info:")
+        return None
+    choice = st.selectbox(label, artifact_options(frame), key=key)
+    artifact_id = choice.split(" | ", 1)[0]
+    return frame.loc[frame["artifact_id"] == artifact_id].iloc[0]
+
+
+def is_generated_placeholder(path_value: str | None) -> bool:
+    return is_generated_or_reference_image(path_value)
+
+
+def image_path(path_value: str | None) -> str | None:
+    return resolve_trusted_image_path(path_value)
+
+
+def real_reference_for_row(row: pd.Series) -> dict[str, object] | None:
+    reference = reference_for_family(row.get("motif_family"))
+    if reference and (ROOT / local_crop_path(reference)).exists():
+        return reference
+    return None
+
+
+def motif_empty_state(message: str = "暂无真实纹样图") -> None:
+    st.markdown(
+        f"""
+        <div class="motif-empty">
+          <div class="motif-empty-title">{message}</div>
+          <div class="motif-empty-caption">未使用抽象占位图替代真实馆藏图像</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def motif_reference_card(item: dict[str, object], note: str | None = None) -> None:
+    with st.container(border=True):
+        crop_path = ROOT / local_crop_path(item)
+        if crop_path.exists():
+            st.image(str(crop_path), width="stretch")
+        elif item.get("image_url"):
+            st.image(str(item["image_url"]), width="stretch")
+        else:
+            motif_empty_state()
+        st.markdown(f'<div class="artifact-title">{item.get("motif", "未命名纹样")}</div>', unsafe_allow_html=True)
+        st.markdown('<div class="source-pill">同类参考图，不代表当前样本文物原图</div>', unsafe_allow_html=True)
+        if note:
+            st.markdown(f'<div class="source-pill">{note}</div>', unsafe_allow_html=True)
+        st.markdown(
+            f"""
+            <div class="artifact-meta">
+            原文物：{item.get("artifact_name", "未记录")}<br/>
+            馆藏来源：{item.get("collection", "未记录")}<br/>
+            年代：{item.get("period", "未记录")}<br/>
+            <span class="muted-line">{item.get("license_note", "来源与授权说明待补充")}</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        if item.get("source_url"):
+            st.link_button("查看来源", str(item["source_url"]), icon=":material/open_in_new:")
+
+
+def artifact_card(row: pd.Series, show_image: bool = True) -> None:
+    with st.container(border=True):
+        if show_image:
+            crop_image = image_path(row.get("crop_path"))
+            original_image = image_path(row.get("image_path"))
+            has_crop = has_verified_pattern_crop(row) and bool(crop_image)
+            if has_crop:
+                st.image(crop_image, width="stretch")
+                st.markdown('<div class="source-pill">已复核纹样裁剪图</div>', unsafe_allow_html=True)
+            elif original_image:
+                st.image(original_image, width="stretch")
+                st.markdown('<div class="source-pill">原文物图片</div>', unsafe_allow_html=True)
+            else:
+                motif_empty_state("暂无对应馆藏图片")
+
+        # 名称 + 朝代
+        name = row.get("artifact_name", "未命名文物")
+        dynasty = row.get("dynasty_group", "未知年代")
+        st.markdown(f'<div class="artifact-title">{name}</div>', unsafe_allow_html=True)
+
+        # AI 纹样标签 + 置信度
+        ai_motif = row.get("ai_primary_motif")
+        ai_conf = row.get("ai_final_confidence") or row.get("ai_qwen_confidence")
+        motif_display = row.get("motif_family", UNCERTAIN_MOTIF)
+
+        meta_parts = [f'<span>{dynasty}</span>']
+        if ai_motif and str(ai_motif) != "nan" and str(ai_motif) not in ("其他/未识别", "无可确认装饰纹样"):
+            conf_str = f" ({float(ai_conf):.0%})" if ai_conf and str(ai_conf) != "nan" else ""
+            meta_parts.append(f'<span class="ai-label">AI: {ai_motif}{conf_str}</span>')
+        else:
+            meta_parts.append(f'<span>{motif_display}</span>')
+
+        material = row.get("material", "")
+        if material and str(material) != "nan" and str(material).strip():
+            meta_parts.append(f'<span>{material}</span>')
+
+        st.markdown(
+            f"""
+            <div class="artifact-meta">
+            {"".join(meta_parts)}<br/>
+            <span class="muted-line">{row.get("copyright_note", "来源与版权说明待补充")}</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        if row.get("source_url"):
+            st.link_button("查看文物来源", str(row["source_url"]), icon=":material/open_in_new:")
+
+
+def image_feature_notice(row: pd.Series) -> bool:
+    if has_image_backed_features(row):
+        st.caption(f"特征来源图片：{row.get('image_id')}；模型版本：{row.get('feature_model_version')}")
+        return True
+    st.info(
+        "该样本暂无已复核真实纹样裁剪图，因此不展示图像特征雷达图，避免把种子指标误读为图片计算结果。",
+        icon=":material/info:",
+    )
+    return False
+
+
+def _latest_ai_predictions(predictions: pd.DataFrame) -> pd.DataFrame:
+    if predictions.empty or "artifact_id" not in predictions.columns:
+        return predictions.iloc[0:0].copy()
+    work = predictions.copy()
+    if "created_at" in work.columns:
+        work = work.sort_values("created_at")
+    key_cols = [col for col in ["artifact_id", "image_id", "model_name", "prompt_version"] if col in work.columns]
+    if key_cols:
+        work = work.drop_duplicates(key_cols, keep="last")
+    return work
+
+
+def ai_scope_summary(frames: dict[str, pd.DataFrame], artifact_ids: set[str] | None = None) -> dict[str, object]:
+    predictions = _latest_ai_predictions(frames.get("ai_predictions", pd.DataFrame()).copy())
+    links = frames.get("ai_motif_links", pd.DataFrame()).copy()
+    usage = frames.get("api_usage_logs", pd.DataFrame()).copy()
+
+    if artifact_ids is not None:
+        if "artifact_id" in predictions.columns:
+            predictions = predictions.loc[predictions["artifact_id"].astype(str).isin(artifact_ids)].copy()
+        if "artifact_id" in links.columns:
+            links = links.loc[links["artifact_id"].astype(str).isin(artifact_ids)].copy()
+        if "artifact_id" in usage.columns:
+            usage = usage.loc[usage["artifact_id"].astype(str).isin(artifact_ids)].copy()
+
+    status_counts = predictions.get("status", pd.Series(dtype=str)).astype(str).value_counts().to_dict()
+    success_count = int(status_counts.get("success", 0))
+    failed_count = int(status_counts.get("failed", 0))
+    label_counts = (
+        links.get("motif_label", pd.Series(dtype=str)).astype(str).value_counts().rename_axis("纹样标签").reset_index(name="数量")
+        if not links.empty and "motif_label" in links.columns
+        else pd.DataFrame(columns=["纹样标签", "数量"])
+    )
+    if not links.empty and {"artifact_id", "image_id", "motif_label"}.issubset(links.columns):
+        multi_label_count = int(
+            (links.groupby(["artifact_id", "image_id"])["motif_label"].nunique() > 1).sum()
+        )
+        unknown_count = int((links["motif_label"].astype(str) == "其他/未识别").sum())
+        unknown_ratio = unknown_count / max(len(links), 1)
+    else:
+        multi_label_count = 0
+        unknown_ratio = 0.0
+    token_total = 0
+    if not usage.empty and "total_tokens" in usage.columns:
+        token_total = int(pd.to_numeric(usage["total_tokens"], errors="coerce").fillna(0).sum())
+
+    return {
+        "prediction_count": int(len(predictions)),
+        "success_count": success_count,
+        "failed_count": failed_count,
+        "multi_label_count": multi_label_count,
+        "unknown_ratio": float(unknown_ratio),
+        "token_total": token_total,
+        "label_counts": label_counts,
+        "latest_time": predictions["created_at"].max() if "created_at" in predictions.columns and not predictions.empty else "",
+    }
+
+
+def ai_result_panel(
+    frames: dict[str, pd.DataFrame],
+    artifact_id: str,
+    image_id: str | None = None,
+    title: str = "自动识别结果",
+) -> None:
+    predictions = frames.get("ai_predictions", pd.DataFrame()).copy()
+    links = frames.get("ai_motif_links", pd.DataFrame()).copy()
+    forms = frames.get("artifact_forms", pd.DataFrame()).copy()
+
+    if predictions.empty or "artifact_id" not in predictions.columns:
+        st.info("暂无 Qwen3-VL-Plus 自动识别缓存结果。可先用批量脚本处理 10 张真实图片。", icon=":material/info:")
+        return
+
+    pred = predictions.loc[predictions["artifact_id"].astype(str) == str(artifact_id)].copy()
+    if image_id and "image_id" in pred.columns:
+        pred = pred.loc[pred["image_id"].astype(str) == str(image_id)].copy()
+    if pred.empty:
+        st.info("该馆藏记录暂未完成自动识别，页面不会在刷新时调用视觉 API。", icon=":material/info:")
+        return
+
+    if "created_at" in pred.columns:
+        pred = pred.sort_values("created_at")
+    latest = pred.iloc[-1]
+    latest_image = str(latest.get("image_id", image_id or ""))
+
+    form_row = pd.DataFrame()
+    if not forms.empty and "artifact_id" in forms.columns:
+        form_row = forms.loc[forms["artifact_id"].astype(str) == str(artifact_id)].copy()
+        if latest_image and "image_id" in form_row.columns:
+            image_form = form_row.loc[form_row["image_id"].astype(str) == latest_image].copy()
+            if not image_form.empty:
+                form_row = image_form
+
+    link_rows = pd.DataFrame()
+    if not links.empty and "artifact_id" in links.columns:
+        link_rows = links.loc[links["artifact_id"].astype(str) == str(artifact_id)].copy()
+        if latest_image and "image_id" in link_rows.columns:
+            link_rows = link_rows.loc[link_rows["image_id"].astype(str) == latest_image].copy()
+        if "created_at" in link_rows.columns:
+            link_rows = link_rows.sort_values(["motif_label", "created_at"]).drop_duplicates("motif_label", keep="last")
+
+    with st.container(border=True):
+        st.markdown(f"#### {title}")
+        status = str(latest.get("status", ""))
+        if status != "success":
+            st.warning("最近一次自动识别未成功，已保留失败记录供排查。", icon=":material/warning:")
+            if latest.get("error_message"):
+                st.caption("错误摘要：" + str(latest.get("error_message")))
+            return
+
+        c1, c2, c3 = st.columns(3)
+        c1.metric("模型", str(latest.get("model_name", "qwen3-vl-plus")))
+        c2.metric("提示词版本", str(latest.get("prompt_version", "v1")))
+        c3.metric("最近识别时间", str(latest.get("created_at", "未记录")))
+        motif_flag = "是" if bool(int(latest.get("has_surface_motif", 0) or 0)) else "否"
+        st.caption(f"是否存在明显表面装饰纹样：{motif_flag}；识别结果来自 SQLite 缓存，不会因页面刷新重复请求 API。")
+
+        if not form_row.empty:
+            form = form_row.iloc[-1]
+            st.markdown(
+                f"""
+                <div class="note-box">
+                器物整体造型：{form.get("artifact_form", "未识别")}<br/>
+                画面或文物题材：{form.get("subject_themes", "未识别")}
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        if link_rows.empty:
+            st.info("模型未给出可展示的纹样标签。", icon=":material/info:")
+            return
+
+        display = link_rows[
+            [
+                col
+                for col in [
+                    "motif_label",
+                    "confidence",
+                    "final_confidence",
+                    "confidence_level",
+                    "visual_evidence",
+                    "text_evidence",
+                ]
+                if col in link_rows.columns
+            ]
+        ].copy()
+        display = display.rename(
+            columns={
+                "motif_label": "纹样标签",
+                "confidence": "Qwen视觉置信度",
+                "final_confidence": "融合置信度",
+                "confidence_level": "置信度等级",
+                "visual_evidence": "图像识别依据",
+                "text_evidence": "馆藏描述依据",
+            }
+        )
+        if "融合置信度" not in display.columns and "Qwen视觉置信度" in display.columns:
+            display["融合置信度"] = display["Qwen视觉置信度"]
+        st.dataframe(
+            display,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "Qwen视觉置信度": st.column_config.ProgressColumn(
+                    "Qwen视觉置信度", min_value=0.0, max_value=1.0, format="%.2f"
+                ),
+                "融合置信度": st.column_config.ProgressColumn(
+                    "融合置信度", min_value=0.0, max_value=1.0, format="%.2f"
+                ),
+            },
+        )
+
+
+def show_chinese_dataframe(frame: pd.DataFrame, columns: list[str]) -> None:
+    st.dataframe(zh_frame(frame, columns), width="stretch", hide_index=True)
+
+
+def page_intro(title: str, subtitle: str, label: str = "纹脉华章") -> None:
+    st.markdown(
+        f"""
+        <div class="hero">
+          <div class="section-label">{label}</div>
+          <div class="hero-title">{title}</div>
+          <div class="hero-subtitle">{subtitle}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.write("")

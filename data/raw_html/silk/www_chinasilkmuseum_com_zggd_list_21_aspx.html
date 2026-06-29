@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="Author" content="万户网络设计制作" />
+<title>中国丝绸博物馆</title>
+<meta name="keywords" content="中国丝绸博物馆" />
+<meta name="Description" content="中国丝绸博物馆" />
+<link rel="stylesheet" type="text/css" href="/cn/css/theme.min.css">
+<link rel="stylesheet" type="text/css" href="/cn/css/jquery.bxslider.css">
+<link rel="stylesheet" href="/cn/css/glyphicon.css" />
+<link rel="stylesheet" type="text/css" href="/cn/css/whir_css.css">
+<script src="/cn/scripts/jquery-3.6.0.min.js"></script>
+<script src="/cn/scripts/jquery-migrate-1.4.1.min.js"></script>
+<!--[if lt IE 9]>
+  <script src="/cn/scripts/html5shiv3.7.3.min.js"></script>
+  <script src="/cn/scripts/respondv1.4.2.min.js"></script>
+<![endif]-->
+<script>
+    //判断访问设备，方便后面针对不同设备调用代码
+    var dev = "";
+    if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+        //设备为移动端
+        dev = "mobile";
+        $("html").addClass("mobile");
+    }
+    else {
+        //设备为pc
+        dev = "pc";
+        $("html").addClass("pc");
+    }
+
+    //定义设备宽度和高度
+    var dw = $(window).width(),
+	    dh = $(window).height();
+
+    //console.log("当前使用设备为：" + dev + "||设备宽度为：" + dw + "||设备高度为：" + dh);
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?88249fa0632e7cd27a66cab9956af42f";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script>
+        //定义栏目ID
+        var navID = 5,
+    	    menuID ='21';
+    </script>
+</head>
+<body>
+<header class="header">
+<div class="m clearfix">
+<a class="logo" href='/index.aspx'><img src="/uploadfiles/2017/11/201711141339253925.png"></a>
+<div class="nav-btn"><span class="glyphicon glyphicon-list"></span></div>
+<div class="mainnav">
+<ul class="ul clearfix">
+<li id="nav1"><a href='/bwggk/index_3.aspx' class="nav_a">概况</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href='/bwggk/index_3.aspx'>关于国丝</a></dd>
+<dd><a href='/xsgk/list_26.aspx'>学术概况</a></dd>
+<dd>
+<a href='/gwgk/list_4.aspx?cid=628'>
+馆务公开
+</a>
+</dd>
+<dd><a href='/jgzc/list_5.aspx'>机构组成</a></dd>
+<dd><a href='/cgjyy/list_6.aspx'>参观及预约</a></dd>
+<dd><a href='/zcbwg/list_7.aspx'>支持国丝</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav2"><a href='/xwdtIR/list_9.aspx' class="nav_a">动态</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/xwdtIR/list_9.aspx">国丝公告</a></dd>
+<dd><a href="/cs/list_164.aspx">馆内新闻</a></dd>
+<dd><a href="/list_373.aspx">文博要闻</a></dd>
+<dd><a href="/cs/list_168.aspx">社会报道</a></dd>
+<dd><a href="/yg/list_13.aspx">活动预告</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav3"><a href='/ngcxg/list_11.aspx' class="nav_a">活动</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/ngcxg/list_11.aspx">女红传习</a></dd>
+<dd><a href="/jz/list_15.aspx">经纶讲堂</a></dd>
+<dd><a href="/gszy/list_328.aspx">国丝之夜</a></dd>
+<dd><a href="/list_151.aspx">国丝研学</a></dd>
+<dd><a href="/gskt/list_319.aspx">国丝课堂</a></dd>
+<dd><a href="/sljxy/list_291.aspx">丝路进校园</a></dd>
+<dd><a href="/gsjr/list_292.aspx">国丝节日</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav4"><a href='/zz/list_17.aspx' class="nav_a">展览</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/zz/list_17.aspx">在展</a></dd>
+<dd><a href="/yz/list_18.aspx">已展</a></dd>
+<dd><a href="/jzNX/list_19.aspx">将展</a></dd>
+<dd><a href="/Cloudzl/list_367.aspx">云上展览</a></dd>
+</dl>
+</div>
+</div>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav5"><a href='/zggd/list_21.aspx' class="nav_a">藏品</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/zggd/list_21.aspx">中国历代</a></dd>
+<dd><a href="/zgxd/list_22.aspx">中国当代</a></dd>
+<dd><a href="/xf/list_23.aspx">西方</a></dd>
+<dd><a href="/mzx/list_24.aspx">民族学</a></dd>
+<dd><a href="/list_302.aspx">其他</a></dd>
+</dl>
+</div>
+</div>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav7"><a href='/jlt/list_33.aspx' class="nav_a">文创</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/jlt/list_33.aspx">经纶堂</a></dd>
+<dd><a href="/jdwc/list_34.aspx">锦道</a></dd>
+<dd><a href="/list_300.aspx">微店</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav9"><a href='/jdgs/index_279.aspx' class="nav_a">科研基地</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd id="topId327"><a href='/jdgs/index_279.aspx'>基地概况</a></dd>
+<dd id="topId296"><a href="/gzzd/list_296.aspx">规章制度</a></dd>
+<dd id="topId297"><a href="/gzz/list_297.aspx">工作站</a></dd>
+<dd id="topId213"><a href="/kyxm/list_213.aspx">科研项目</a></dd>
+<dd id="topId211"><a href="/hzjl/list_211.aspx">交流合作</a></dd>
+<dd id="topId212"><a href="/jsfw/list_212.aspx">技术服务</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav10"><a href='/gjslzx/list_305.aspx' class="nav_a">相关机构</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd id="topId305"><a href="/gjslzx/list_305.aspx">国际丝路中心</a></dd>
+<dd id="topId306"><a href="/bxfzzwh/list_306.aspx">博协服装设计专委会</a></dd>
+<dd id="topId307"><a href="/gjscxy/list_307.aspx">国际丝绸学院</a></dd>
+<dd id="topId308"><a href="/fylm/list_308.aspx">非遗联盟</a></dd>
+<dd id="topId309"><a href="/bwgf/list_309.aspx">博物工坊</a></dd>
+</dl>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="top_right">
+<div class="top_share clearfix">
+<span class="top_i4"><a href='/index_en.html'>En</a></span>
+<a class="top_i3" href='https://weibo.com/87035150' target="_blank"></a>
+<a class="top_i2" onclick="javascript: $('#codeBg').css('display','block')"></a>
+<a href="/cn/CalendarPrediction.aspx"><span class="top_i1"></span></a>
+<a href='/cgjyy/list_6.aspx'><span class="top_i0">预约</span></a>
+</div>
+<div class="sBox">
+<a href='/gjss/index_222.aspx' class="gjsearch">高级搜索</a>
+<div class="top_search">
+<input type="text" id="key" class="top_input1" value="输入关键字..." onblur="if(this.value=='')this.value='输入关键字...';" onfocus="if(this.value=='输入关键字...')this.value='';" onkeydown="entersearch('key','输入关键字...','请输入关键字！','/cn/search.aspx?key=')">
+<input type="button" onclick="GoSearchUrl('key','输入关键字...','请输入关键字！','/cn/search.aspx?key=')" class="top_input2" />
+</div>
+</div>
+</div>
+<span class="top_is"></span> <a href='/gjss/index_222.aspx' class="top_isGJ">高级搜索</a>
+</div>
+</header>
+<script>
+    $(document).ready(function (e) {
+		$("#topId215").find("a").attr("href","/jdjj/list_215_lcid_640.html")
+        //导航选中
+        $("#nav" + navID).addClass("onnav");
+
+
+        $('.nav-btn').click(function () {
+            $('.mainnav').slideToggle();
+        })
+        $('.top_is').click(function () {
+            $('.top_search').slideToggle();
+        })
+
+
+        $('.mobile .nav_a').click(function () {
+            $(this).siblings('.navdown').slideToggle();
+            $(this).parent('li').siblings('li').children('.navdown').slideUp();
+        })
+
+    });
+</script>
+<script type="text/javascript">
+    //this function do not use jquery for honner page?
+    function GoSearchUrl(id, searchinputvalue, tip, href) {
+        var searchinput = document.getElementById(id);
+        if (searchinput.value == "" || searchinput.value == searchinputvalue) {
+            alert(tip);
+            searchinput.focus();
+            return false;
+        }
+        if (searchinput.value.length > 50) {
+            alert("输入的关键字字数不要过多！");
+            searchinput.focus();
+            return false;
+        }
+        CheckString(searchinput.value, href);
+    }
+
+    function GoSreach(rs, href) {
+        window.location =href+escape(rs);
+        return true;
+    }
+
+    function entersearch(id, searchinputvalue, tip, href) {
+        var event = window.event || arguments.callee.caller.arguments[0];
+        if (event.keyCode == 13) {
+            GoSearchUrl(id, searchinputvalue, tip, href);
+        }
+    }
+    function CheckString(s, href) {
+        var pattern = new RegExp("[`~!@#$^&*()=|{}':;',\\[\\].<>/?~！@#￥……&*（）—|{}【】‘；：”“'。，、？]")
+        var rs = "";
+        for (var i = 0; i < s.length; i++) {
+            rs = rs + s.substr(i, 1).replace(pattern, '');
+        }
+        if (rs == "") {
+            alert("不能输入特殊字符！");
+            return false;
+        }
+        else {
+            GoSreach(rs, href);
+        }
+    }
+</script>
+<aside class="sideban sideban_pc" style="background: url(/uploadfiles/2018/01/201801051113551355.jpg) no-repeat center center;"></aside>
+<aside class="sideban sideban_mobile">
+<img src="/uploadfiles/2018/01/201801051112181218.jpg">
+</aside>
+<div class="about">
+<div class="m">
+<div class="side_search">
+<form>
+<h3>历代藏品搜索</h3>
+<p>分&nbsp;&nbsp;&nbsp;&nbsp;类：
+<select id="type1" class="search_select">
+<option value="">- 请选择分类 -</option>
+<option value='6'>织物</option>
+<option value='17'>服装</option>
+<option value='28'>工艺品</option>
+<option value='29'>其他</option>
+</select>
+</p>
+<p>技&nbsp;&nbsp;&nbsp;&nbsp;术：
+<select id="type2" class="search_select">
+<option value="">- 请选择条件 -</option>
+<option value="绢">绢</option>
+<option value="绫">绫</option>
+<option value="罗">罗</option>
+<option value="缎">缎</option>
+<option value="缂丝">缂丝</option>
+<option value="绒">绒</option>
+<option value="锦">锦</option>
+<option value="织金">织金</option>
+<option value="妆花">妆花</option>
+<option value="灰缬和蜡缬">灰缬和蜡缬</option>
+<option value="绞缬">绞缬</option>
+<option value="夹缬">夹缬</option>
+<option value="印金">印金</option>
+<option value="刺绣">刺绣</option>
+<option value="其它">其它</option>
+</select>
+</p>
+<p>年&nbsp;&nbsp;&nbsp;&nbsp;代：
+<select id="type3" class="search_select">
+<option value="">- 请选择条件 -</option>
+<option value="战国">战国</option>
+<option value="汉晋">汉晋</option>
+<option value="南北朝">南北朝</option>
+<option value="隋唐">隋唐</option>
+<option value="宋代">宋代</option>
+<option value="辽代">辽代</option>
+<option value="元代">元代</option>
+<option value="明代">明代</option>
+<option value="清代">清代</option>
+<option value="民国">民国</option>
+<option value="现代">现代</option>
+</select>
+</p>
+<p>关键字：
+<input type="text" id="type4" class="key_input" value="" />
+</p>
+<p>上架/入库年份：
+<input type="text" id="type5" class="key_input" value="" />
+</p>
+<p>
+<input type="button" value="搜    索" src="/cn/images/btn_search.gif" class="btn_search" onclick="search21()" />
+</p>
+</form>
+</div>
+<div class="side_search">
+<form>
+<h3>当代藏品搜索</h3>
+<p>分&nbsp;&nbsp;&nbsp;&nbsp;类：
+<select id="type6" class="search_select">
+<option value="">- 请选择分类 -</option>
+<option value='30'>大师服装</option>
+<option value='31'>新秀服装</option>
+<option value='32'>品牌服饰</option>
+<option value='33'>面料</option>
+<option value='34'>家纺</option>
+<option value='35'>图案手稿</option>
+<option value='36'>其他</option>
+</select>
+</p>
+<p>关键字：
+<input type="text" id="type7" class="key_input" value="" />
+</p>
+<p>上架/入库年份：
+<input type="text" id="type8" class="key_input" value="" />
+</p>
+<p>
+<input type="button" value="搜    索" src="/cn/images/btn_search.gif" class="btn_search" onclick="search22()" />
+</p>
+</form>
+</div>
+<div class="side_search">
+<form>
+<h3>西方藏品搜索</h3>
+<p>分&nbsp;&nbsp;&nbsp;&nbsp;类：
+<select id="type9" class="search_select">
+<option value="">- 请选择分类 -</option>
+<option value='754'>织物</option>
+<option value='37'>服装</option>
+<option value='40'>配饰</option>
+<option value='755'>家纺</option>
+<option value='41'>其他</option>
+</select>
+</p>
+<p>年&nbsp;&nbsp;&nbsp;&nbsp;代：
+<select id="type10" class="search_select">
+<option value="">- 请选择条件 -</option>
+<option value="10—15世纪">10—15世纪</option>
+<option value="16世纪">16世纪</option>
+<option value="17世纪">17世纪</option>
+<option value="18世纪">18世纪</option>
+<option value="19世纪">19世纪</option>
+<option value="20世纪">20世纪</option>
+<option value="21世纪">21世纪</option>
+</select>
+</p>
+<p>关键字：
+<input type="text" id="type11" class="key_input" value="" />
+</p>
+<p>上架/入库年份：
+<input type="text" id="type12" class="key_input" value="" />
+</p>
+<p>
+<input type="button" value="搜    索" src="/cn/images/btn_search.gif" class="btn_search" onclick="search23()" />
+</p>
+</form>
+</div>
+<div class="side_search">
+<form>
+<h3>民族藏品搜索</h3>
+<p>分&nbsp;&nbsp;&nbsp;&nbsp;类：
+<select id="type13" class="search_select">
+<option value="">- 请选择分类 -</option>
+<option value='46'>织物</option>
+<option value='45'>服装</option>
+<option value='44'>配饰</option>
+<option value='43'>家纺</option>
+<option value='42'>其他</option>
+</select>
+</p>
+<p>年&nbsp;&nbsp;&nbsp;&nbsp;代：
+<select id="type14" class="search_select">
+<option value="">- 请选择条件 -</option>
+<option value="战国">战国</option>
+<option value="汉晋">汉晋</option>
+<option value="南北朝">南北朝</option>
+<option value="隋唐">隋唐</option>
+<option value="宋代">宋代</option>
+<option value="辽代">辽代</option>
+<option value="元代">元代</option>
+<option value="明代">明代</option>
+<option value="清代">清代</option>
+<option value="民国">民国</option>
+<option value="现代">现代</option>
+</select>
+</p>
+<p>关键字：
+<input type="text" id="type15" class="key_input" value="" />
+</p>
+<p>上架/入库年份：
+<input type="text" id="type16" class="key_input" value="" />
+</p>
+<p>
+<input type="button" value="搜    索" src="/cn/images/btn_search.gif" class="btn_search" onclick="search24()" />
+</p>
+</form>
+</div>
+<div class="side_search">
+<form>
+<h3>其他藏品搜索</h3>
+<p>年&nbsp;&nbsp;&nbsp;&nbsp;代：
+<select id="type17" class="search_select">
+<option value="">- 请选择条件 -</option>
+<option value="战国">战国</option>
+<option value="汉晋">汉晋</option>
+<option value="南北朝">南北朝</option>
+<option value="隋唐">隋唐</option>
+<option value="宋代">宋代</option>
+<option value="辽代">辽代</option>
+<option value="元代">元代</option>
+<option value="明代">明代</option>
+<option value="清代">清代</option>
+<option value="民国">民国</option>
+<option value="现代">现代</option>
+</select>
+</p>
+<p>关键字：
+<input type="text" id="type18" class="key_input" value="" />
+</p>
+<p>上架/入库年份：
+<input type="text" id="type19" class="key_input" value="" />
+</p>
+<p>
+<input type="button" value="搜    索" src="/cn/images/btn_search.gif" class="btn_search" onclick="search302()" />
+</p>
+</form>
+</div>
+<div class="clear"></div>
+<div class="about_menu">
+<div class="menu_ul">
+<ul class="ul clearfix">
+<li id="menu21"><a href="/zggd/list_21.aspx">中国历代</a></li>
+<li id="menu22"><a href="/zgxd/list_22.aspx">中国当代</a></li>
+<li id="menu23"><a href="/xf/list_23.aspx">西方</a></li>
+<li id="menu24"><a href="/mzx/list_24.aspx">民族学</a></li>
+<li id="menu302"><a href="/list_302.aspx">其他</a></li>
+</ul>
+</div>
+</div>
+<script>
+    $(document).ready(function (e) {
+        //导航选中
+        $("#menu" + menuID).addClass("onnav");
+    });
+</script>
+<div class="about_body">
+<div class="collect_info">
+<h3 class="about_h3">中国历代<div class="total">总条目数:1518</div></h3>
+<ul class="ul clearfix">
+<li><a href='/zggd/info_21.aspx?itemid=31590'>
+<img src="/uploadfiles/2025/01/20250123100338019.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=31590'>晚清民国雪青缎地彩绣喜鹊登梅纹暖耳</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=31589'>
+<img src="/uploadfiles/2025/01/20250123100219151.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=31589'>晚清民国蓝缎地彩绣松鼠葡萄纹暖耳</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=31588'>
+<img src="/uploadfiles/2025/01/20250123100103048.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=31588'>晚清民国蓝缎地彩绣鹤鹿同春纹暖耳</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=31587'>
+<img src="/uploadfiles/2025/01/20250123100008651.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=31587'>晚清民国蓝缎地彩绣童子莲鱼纹暖耳</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=31586'>
+<img src="/uploadfiles/2025/01/20250123095701170.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=31586'>晚清黑缎地平绣唐诗暖耳</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30674'>
+<img src="/uploadfiles/2022/06/20220610154406107.png"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30674'>民国苎麻女衫裙</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30672'>
+<img src="/uploadfiles/2022/06/20220610153856889.png"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30672'>竹制扇套</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30671'>
+<img src="/uploadfiles/2022/06/20220610153642858.png"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30671'>羊皮女袄</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30568'>
+<img src="/uploadfiles/2022/05/20220531152849075.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30568'>紫缎钉几何纹花边眉勒</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30567'>
+<img src="/uploadfiles/2022/05/20220531152940997.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30567'>白底花卉纹花边</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30566'>
+<img src="/uploadfiles/2022/05/20220531152637278.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30566'>几何蝴蝶纹花边</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=30560'>
+<img src="/uploadfiles/2022/05/20220531132814199.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=30560'>“双兔”牌手帕商标</a></p>
+</li>
+</ul>
+<div class='pages'>
+<span class='p_page'><a href='javascript:void(0);' class='a_first'>首页</a> <a href='javascript:void(0);' class="a_prev">上一页</a>
+<a href='/zggd/list_21.aspx?page=1' class='a_cur' id='A1'>1</a><a href='/zggd/list_21.aspx?page=2' class='a_num' id='A1'>2</a><a href='/zggd/list_21.aspx?page=3' class='a_num' id='A1'>3</a><a href='/zggd/list_21.aspx?page=4' class='a_num' id='A1'>4</a><a href='/zggd/list_21.aspx?page=5' class='a_num' id='A1'>5</a>
+<a href='/zggd/list_21.aspx?page=2' class="a_next">下一页</a> <a href='/zggd/list_21.aspx?page=127' class='a_end'>末页</a> </span>
+</div>
+<script type='text/javascript'> function redirectPage_pager1(inputID){      var inputValue = document.getElementById(inputID).value;     if(!(/^\d+$/).test(inputValue)){ document.getElementById(inputID).value = '1'; return; }      if(inputValue <= 0) { inputValue = 1; }      if(inputValue > 127) { inputValue = 127; }      location.href = '/zggd/list_21.aspx?page={$wtl_pager}'.replace('{$wtl_pager}', inputValue); } </script>
+</div>
+</div>
+</div>
+</div>
+<footer class="footer">
+<div class="m">
+<div class="footer_nav">
+<ul class="ul clearfix">
+<li><a href='/bwggk/index_3.aspx' class="nav_a">概况</a></li>
+<li><a href='/xwdtIR/list_9.aspx' class="nav_a">动态</a></li>
+<li><a href='/ngcxg/list_11.aspx' class="nav_a">活动</a></li>
+<li><a href='/zz/list_17.aspx' class="nav_a">展览</a></li>
+<li><a href='/zggd/list_21.aspx' class="nav_a">藏品</a></li>
+<li><a href='/jlt/list_33.aspx' class="nav_a">文创</a></li>
+<li><a href='/jdgs/index_279.aspx' class="nav_a">科研基地</a></li>
+<li><a href='/gjslzx/list_305.aspx' class="nav_a">相关机构</a></li>
+</ul>
+</div>
+<div class="footer_nav2">
+<ul class="ul clearfix">
+<li>
+<dl>
+<dd><a href='/bwggk/index_3.aspx'>关于国丝</a></dd>
+<dd><a href='/xsgk/list_26.aspx'>学术概况</a></dd>
+<dd>
+<a href='/gwgk/list_4.aspx?cid=628'>
+馆务公开
+</a>
+</dd>
+<dd><a href='/jgzc/list_5.aspx'>机构组成</a></dd>
+<dd><a href='/cgjyy/list_6.aspx'>参观及预约</a></dd>
+<dd><a href='/zcbwg/list_7.aspx'>支持国丝</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/xwdtIR/list_9.aspx">国丝公告</a></dd>
+<dd><a href="/cs/list_164.aspx">馆内新闻</a></dd>
+<dd><a href="/list_373.aspx">文博要闻</a></dd>
+<dd><a href="/cs/list_168.aspx">社会报道</a></dd>
+<dd><a href="/yg/list_13.aspx">活动预告</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/ngcxg/list_11.aspx">女红传习</a></dd>
+<dd><a href="/jz/list_15.aspx">经纶讲堂</a></dd>
+<dd><a href="/gszy/list_328.aspx">国丝之夜</a></dd>
+<dd><a href="/list_151.aspx">国丝研学</a></dd>
+<dd><a href="/gskt/list_319.aspx">国丝课堂</a></dd>
+<dd><a href="/sljxy/list_291.aspx">丝路进校园</a></dd>
+<dd><a href="/gsjr/list_292.aspx">国丝节日</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/zz/list_17.aspx">在展</a></dd>
+<dd><a href="/yz/list_18.aspx">已展</a></dd>
+<dd><a href="/jzNX/list_19.aspx">将展</a></dd>
+<dd><a href="/Cloudzl/list_367.aspx">云上展览</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/zggd/list_21.aspx">中国历代</a></dd>
+<dd><a href="/zgxd/list_22.aspx">中国当代</a></dd>
+<dd><a href="/xf/list_23.aspx">西方</a></dd>
+<dd><a href="/mzx/list_24.aspx">民族学</a></dd>
+<dd><a href="/list_302.aspx">其他</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/jlt/list_33.aspx">经纶堂</a></dd>
+<dd><a href="/jdwc/list_34.aspx">锦道</a></dd>
+<dd><a href="/list_300.aspx">微店</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href='/jdgs/index_279.aspx'>基地概况</a></dd>
+<dd id="topId296"><a href="/gzzd/list_296.aspx">规章制度</a></dd>
+<dd id="topId297"><a href="/gzz/list_297.aspx">工作站</a></dd>
+<dd id="topId213"><a href="/kyxm/list_213.aspx">科研项目</a></dd>
+<dd id="topId211"><a href="/hzjl/list_211.aspx">交流合作</a></dd>
+<dd id="topId212"><a href="/jsfw/list_212.aspx">技术服务</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd id="topId305"><a href="/gjslzx/list_305.aspx">国际丝路中心</a></dd>
+<dd id="topId306"><a href="/bxfzzwh/list_306.aspx">博协服装设计专委会</a></dd>
+<dd id="topId307"><a href="/gjscxy/list_307.aspx">国际丝绸学院</a></dd>
+<dd id="topId308"><a href="/fylm/list_308.aspx">非遗联盟</a></dd>
+<dd id="topId309"><a href="/bwgf/list_309.aspx">博物工坊</a></dd>
+</dl>
+</li>
+</ul>
+</div>
+<div class="footer_share bdsharebuttonbox clearfix">
+<span class="footer_span4 gotop"></span>
+<span class="footer_span5 gotop"></span>
+</div>
+<div class="links">
+<a href='/wzdt/index_38.aspx' target="_blank">网站地图</a><em></em>
+<a href='/flsm/index_39.aspx' target="_blank">法律声明</a><em></em>
+<a href='/yqlj/list_40.aspx' target="_blank">友情链接</a><em></em>
+<a href='https://tongji.baidu.com/web/welcome/login' target="_blank">流量统计</a>
+</div>
+<div class="copyright">
+<span>© 2012 中国丝绸博物馆 版权所有</span>
+<span>
+<a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备05027391号-1 </a>
+DESIGNED BY <a href="http://www.wanhu.com.cn" target="_blank">Wanhu</a>.</span>
+<div>
+<p class="p1">浙公网安备：33019902000116<script type="text/javascript">document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript src='http://dcs.conac.cn/js/12/000/0000/40683746/CA120000000406837460002.js' type='text/javascript'%3E%3C/script%3E"));</script></p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    $(function () {
+
+        $('.gotop').click(function () {
+            $('html ,body').animate({ scrollTop: 0 }, 500);
+            return false;
+        });
+    });
+
+</script>
+<style type="text/css">
+	.copyright .p1{;padding-left: 25px;background:url(/uploadfiles/ii.png) no-repeat; color: #747474; display: inline-block;}
+	#imgConac{margin-left: 20px;}
+
+    #codeBg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background-color: rgba(0, 0, 0, 0.17);
+        z-index: 10;
+        top: 0;
+    }
+
+        #codeBg .codebox {
+            background: white;
+            width: 200px;
+            text-align: center;
+            padding: 20px 0;
+            margin: 140px auto;
+            border-radius: 8px;
+            position: relative;
+        }
+
+            #codeBg .codebox .close {
+                position: absolute;
+                font-size: 16px;
+                right: 12px;
+                top: 8px;
+                cursor: pointer;
+            }
+    #codeBg .codebox span{display: block;text-align: center;}
+
+</style>
+<div id="codeBg">
+<div class="codebox">
+<img src="/uploadfiles/2018/03/20180319134147716.jpg" />
+<span>关注我们</span>
+<i class="close">×</i>
+</div>
+</div>
+<script type="text/javascript">
+    $("#codeBg .codebox .close").click(function () {
+        $("#codeBg").css("display", "none");
+    });
+</script>
+<script>
+    var pagenum = '';
+    if (pagenum == "") {
+        $("#pageNum1").addClass("a_cur")
+    } else {
+        $("#pageNum" + pagenum).addClass("a_cur")
+    }
+
+
+
+    $(".Pages").find("a").each(function () {
+        var url = $(this).attr("href");
+        url = url.replace('.html', '');
+        if (url.indexOf("page") >= 0) {
+            var page = '';
+            var arr = url.split('_');
+            for (let i = 0; i < arr.length; i++) {
+                if (!isNaN(arr[i])) {
+                    page = arr[i]
+                }
+            }
+            var url2 = arr[0] + "_page_" + page + ".html";
+            $(this).attr("href", url2);
+        }
+    })
+	
+	$('img').bind('error', function () {
+		$(this).attr('src', '/uploadfiles/nopic.jpg');
+		$(this).hide()
+	});
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7f1971daeee2771c686d2ee8f9b361b4";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script>
+       function search21() {
+            var lcid = $("#type1").val();
+            var jishu = $("#type2").val();
+            var era = $("#type3").val();
+            var title = $("#type4").val();
+            var storage = $("#type5").val();
+            location.href = "/zggd/list_21.aspx?lcid=" + escape(lcid) + "&jishu=" + escape(jishu) + "&era=" + escape(era) + "&title=" + escape(title) + "&storage=" + escape(storage);
+        }
+        function search22() {
+            var lcid = $("#type6").val();
+            var title = $("#type7").val();
+            var storage = $("#type8").val();
+            location.href = "/zgxd/list_22.aspx?lcid=" + escape(lcid) + "&title=" + escape(title) + "&storage=" + escape(storage);
+        }
+        function search23() {
+            var lcid = $("#type9").val();
+            var era = $("#type10").val();
+            var title = $("#type11").val();
+            var storage = $("#type12").val();
+            location.href = "/xf/list_23.aspx?lcid=" + escape(lcid) + "&era=" + escape(era) + "&title=" + escape(title) + "&storage=" + escape(storage);
+        }
+        function search24() {
+            var lcid = $("#type13").val();
+            var era = $("#type14").val();
+            var title = $("#type15").val();
+            var storage = $("#type16").val();
+            location.href = "/mzx/list_24.aspx?lcid=" + escape(lcid) + "&era=" + escape(era) + "&title=" + escape(title) + "&storage=" + escape(storage);
+        }
+        function search302() {
+            var era = $("#type17").val();
+            var title = $("#type18").val();
+            var storage = $("#type19").val();
+            location.href = "/list_302.aspx?era=" + escape(era) + "&title=" + escape(title) + "&storage=" + escape(storage);
+        }
+        if ("21" == "21") {
+            $("#type1").val("");
+            $("#type2").val("");
+            $("#type3").val("");
+            $("#type4").val("");
+            $("#type5").val("");
+        }
+        else if ("21" == "22") {
+            $("#type6").val("");
+            $("#type7").val("");
+            $("#type8").val("");
+        }
+        else if ("21" == "23") {
+            $("#type9").val("");
+            $("#type10").val("");
+            $("#type11").val("");
+            $("#type12").val("");
+        }
+        else if ("21" == "24") {
+            $("#type13").val("");
+            $("#type14").val("");
+            $("#type15").val("");
+            $("#type16").val("");
+        }
+        else if ("21" == "302") {
+            $("#type17").val("");
+            $("#type18").val("");
+            $("#type19").val("");
+        }
+    </script>
+</body>
+</html>

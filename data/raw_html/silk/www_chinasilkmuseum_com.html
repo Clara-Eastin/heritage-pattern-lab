@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="Author" content="万户网络设计制作" />
+<title>中国丝绸博物馆</title>
+<meta name="keywords" content="中国丝绸博物馆" />
+<meta name="Description" content="中国丝绸博物馆" />
+<link rel="stylesheet" type="text/css" href="/cn/css/theme.min.css">
+<link rel="stylesheet" type="text/css" href="/cn/css/jquery.bxslider.css">
+<link rel="stylesheet" href="/cn/css/glyphicon.css" />
+<link rel="stylesheet" type="text/css" href="/cn/css/whir_css.css">
+<script src="/cn/scripts/jquery-3.6.0.min.js"></script>
+<script src="/cn/scripts/jquery-migrate-1.4.1.min.js"></script>
+<!--[if lt IE 9]>
+  <script src="/cn/scripts/html5shiv3.7.3.min.js"></script>
+  <script src="/cn/scripts/respondv1.4.2.min.js"></script>
+<![endif]-->
+<script>
+    //判断访问设备，方便后面针对不同设备调用代码
+    var dev = "";
+    if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+        //设备为移动端
+        dev = "mobile";
+        $("html").addClass("mobile");
+    }
+    else {
+        //设备为pc
+        dev = "pc";
+        $("html").addClass("pc");
+    }
+
+    //定义设备宽度和高度
+    var dw = $(window).width(),
+	    dh = $(window).height();
+
+    //console.log("当前使用设备为：" + dev + "||设备宽度为：" + dw + "||设备高度为：" + dh);
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?88249fa0632e7cd27a66cab9956af42f";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script src="/cn/scripts/jquery.bxslider.js"></script>
+<script type="text/javascript" src="/cn/scripts/jquery.superslide.2.1.1.js"></script>
+<script>
+        //定义栏目ID
+        var navID = 0,
+    	    menuID = 0;
+    </script>
+</head>
+<body>
+<header class="header">
+<div class="m clearfix">
+<a class="logo" href='/index.aspx'><img src="/uploadfiles/2017/11/201711141339253925.png"></a>
+<div class="nav-btn"><span class="glyphicon glyphicon-list"></span></div>
+<div class="mainnav">
+<ul class="ul clearfix">
+<li id="nav1"><a href='/bwggk/index_3.aspx' class="nav_a">概况</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href='/bwggk/index_3.aspx'>关于国丝</a></dd>
+<dd><a href='/xsgk/list_26.aspx'>学术概况</a></dd>
+<dd>
+<a href='/gwgk/list_4.aspx?cid=628'>
+馆务公开
+</a>
+</dd>
+<dd><a href='/jgzc/list_5.aspx'>机构组成</a></dd>
+<dd><a href='/cgjyy/list_6.aspx'>参观及预约</a></dd>
+<dd><a href='/zcbwg/list_7.aspx'>支持国丝</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav2"><a href='/xwdtIR/list_9.aspx' class="nav_a">动态</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/xwdtIR/list_9.aspx">国丝公告</a></dd>
+<dd><a href="/cs/list_164.aspx">馆内新闻</a></dd>
+<dd><a href="/list_373.aspx">文博要闻</a></dd>
+<dd><a href="/cs/list_168.aspx">社会报道</a></dd>
+<dd><a href="/yg/list_13.aspx">活动预告</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav3"><a href='/ngcxg/list_11.aspx' class="nav_a">活动</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/ngcxg/list_11.aspx">女红传习</a></dd>
+<dd><a href="/jz/list_15.aspx">经纶讲堂</a></dd>
+<dd><a href="/gszy/list_328.aspx">国丝之夜</a></dd>
+<dd><a href="/list_151.aspx">国丝研学</a></dd>
+<dd><a href="/gskt/list_319.aspx">国丝课堂</a></dd>
+<dd><a href="/sljxy/list_291.aspx">丝路进校园</a></dd>
+<dd><a href="/gsjr/list_292.aspx">国丝节日</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav4"><a href='/zz/list_17.aspx' class="nav_a">展览</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/zz/list_17.aspx">在展</a></dd>
+<dd><a href="/yz/list_18.aspx">已展</a></dd>
+<dd><a href="/jzNX/list_19.aspx">将展</a></dd>
+<dd><a href="/Cloudzl/list_367.aspx">云上展览</a></dd>
+</dl>
+</div>
+</div>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav5"><a href='/zggd/list_21.aspx' class="nav_a">藏品</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/zggd/list_21.aspx">中国历代</a></dd>
+<dd><a href="/zgxd/list_22.aspx">中国当代</a></dd>
+<dd><a href="/xf/list_23.aspx">西方</a></dd>
+<dd><a href="/mzx/list_24.aspx">民族学</a></dd>
+<dd><a href="/list_302.aspx">其他</a></dd>
+</dl>
+</div>
+</div>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav7"><a href='/jlt/list_33.aspx' class="nav_a">文创</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/jlt/list_33.aspx">经纶堂</a></dd>
+<dd><a href="/jdwc/list_34.aspx">锦道</a></dd>
+<dd><a href="/list_300.aspx">微店</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav9"><a href='/jdgs/index_279.aspx' class="nav_a">科研基地</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd id="topId327"><a href='/jdgs/index_279.aspx'>基地概况</a></dd>
+<dd id="topId296"><a href="/gzzd/list_296.aspx">规章制度</a></dd>
+<dd id="topId297"><a href="/gzz/list_297.aspx">工作站</a></dd>
+<dd id="topId213"><a href="/kyxm/list_213.aspx">科研项目</a></dd>
+<dd id="topId211"><a href="/hzjl/list_211.aspx">交流合作</a></dd>
+<dd id="topId212"><a href="/jsfw/list_212.aspx">技术服务</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav10"><a href='/gjslzx/list_305.aspx' class="nav_a">相关机构</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd id="topId305"><a href="/gjslzx/list_305.aspx">国际丝路中心</a></dd>
+<dd id="topId306"><a href="/bxfzzwh/list_306.aspx">博协服装设计专委会</a></dd>
+<dd id="topId307"><a href="/gjscxy/list_307.aspx">国际丝绸学院</a></dd>
+<dd id="topId308"><a href="/fylm/list_308.aspx">非遗联盟</a></dd>
+<dd id="topId309"><a href="/bwgf/list_309.aspx">博物工坊</a></dd>
+</dl>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="top_right">
+<div class="top_share clearfix">
+<span class="top_i4"><a href='/index_en.html'>En</a></span>
+<a class="top_i3" href='https://weibo.com/87035150' target="_blank"></a>
+<a class="top_i2" onclick="javascript: $('#codeBg').css('display','block')"></a>
+<a href="/cn/CalendarPrediction.aspx"><span class="top_i1"></span></a>
+<a href='/cgjyy/list_6.aspx'><span class="top_i0">预约</span></a>
+</div>
+<div class="sBox">
+<a href='/gjss/index_222.aspx' class="gjsearch">高级搜索</a>
+<div class="top_search">
+<input type="text" id="key" class="top_input1" value="输入关键字..." onblur="if(this.value=='')this.value='输入关键字...';" onfocus="if(this.value=='输入关键字...')this.value='';" onkeydown="entersearch('key','输入关键字...','请输入关键字！','/cn/search.aspx?key=')">
+<input type="button" onclick="GoSearchUrl('key','输入关键字...','请输入关键字！','/cn/search.aspx?key=')" class="top_input2" />
+</div>
+</div>
+</div>
+<span class="top_is"></span> <a href='/gjss/index_222.aspx' class="top_isGJ">高级搜索</a>
+</div>
+</header>
+<script>
+    $(document).ready(function (e) {
+		$("#topId215").find("a").attr("href","/jdjj/list_215_lcid_640.html")
+        //导航选中
+        $("#nav" + navID).addClass("onnav");
+
+
+        $('.nav-btn').click(function () {
+            $('.mainnav').slideToggle();
+        })
+        $('.top_is').click(function () {
+            $('.top_search').slideToggle();
+        })
+
+
+        $('.mobile .nav_a').click(function () {
+            $(this).siblings('.navdown').slideToggle();
+            $(this).parent('li').siblings('li').children('.navdown').slideUp();
+        })
+
+    });
+</script>
+<script type="text/javascript">
+    //this function do not use jquery for honner page?
+    function GoSearchUrl(id, searchinputvalue, tip, href) {
+        var searchinput = document.getElementById(id);
+        if (searchinput.value == "" || searchinput.value == searchinputvalue) {
+            alert(tip);
+            searchinput.focus();
+            return false;
+        }
+        if (searchinput.value.length > 50) {
+            alert("输入的关键字字数不要过多！");
+            searchinput.focus();
+            return false;
+        }
+        CheckString(searchinput.value, href);
+    }
+
+    function GoSreach(rs, href) {
+        window.location =href+escape(rs);
+        return true;
+    }
+
+    function entersearch(id, searchinputvalue, tip, href) {
+        var event = window.event || arguments.callee.caller.arguments[0];
+        if (event.keyCode == 13) {
+            GoSearchUrl(id, searchinputvalue, tip, href);
+        }
+    }
+    function CheckString(s, href) {
+        var pattern = new RegExp("[`~!@#$^&*()=|{}':;',\\[\\].<>/?~！@#￥……&*（）—|{}【】‘；：”“'。，、？]")
+        var rs = "";
+        for (var i = 0; i < s.length; i++) {
+            rs = rs + s.substr(i, 1).replace(pattern, '');
+        }
+        if (rs == "") {
+            alert("不能输入特殊字符！");
+            return false;
+        }
+        else {
+            GoSreach(rs, href);
+        }
+    }
+</script>
+<aside class="homeban homeban_pc homeban1">
+<div class="slider8">
+<div class="slide"><a href='#' target="_blank" class="slide_a" style="background:url(/uploadfiles/2017/11/201711141413431343.jpg) no-repeat top center;"></a></div>
+</div>
+</aside>
+<aside class="homeban homeban_mb homeban1">
+<div class="slider8">
+<div class="slide"><a href='#' target="_blank" class="slide_a"><img src="/uploadfiles/2017/11/201711141417181718.jpg"> </a></div>
+</div>
+</aside>
+<script type="text/javascript">
+        $(document).ready(function () {
+            $('.homeban1 .slider8').bxSlider({
+                adaptiveHeight: true,
+                auto: true,
+                mode: 'horizontal',
+                controls: false,
+                startSlides: 0,
+                slideMargin: 0
+            });
+        });
+    </script>
+<div class="homeban2">
+<div class="m">
+<div id="slideBox" class="slideBox">
+<div class="bd">
+<ul>
+<li><a href='/zz/info_17.aspx?itemid=26320' style="background: url(/uploadfiles/2026/03/20260311104119972.jpg) no-repeat center center/contain;">
+</a></li>
+<li><a href='/zz/info_17.aspx?itemid=26319' style="background: url(/uploadfiles/2018/02/20180209090432893.jpg) no-repeat center center/contain;">
+</a></li>
+<li><a href='/zz/info_17.aspx?itemid=26321' style="background: url(/uploadfiles/2018/03/20180314095136854.jpg) no-repeat center center/contain;">
+</a></li>
+<li><a href='/zz/info_17.aspx?itemid=31423' style="background: url(/uploadfiles/2024/08/20240813091404503.jpg) no-repeat center center/contain;">
+</a></li>
+<li><a href='/zz/info_17.aspx?itemid=31557' style="background: url(/uploadfiles/2024/12/20241216142713539.jpg) no-repeat center center/contain;">
+</a></li>
+<li><a href='/zz/info_17.aspx?itemid=26331' style="background: url(/uploadfiles/2018/05/20180515115533465.jpg) no-repeat center center/contain;">
+</a></li>
+<li><a href='/zz/info_17.aspx?itemid=26330' style="background: url(/uploadfiles/2018/05/20180515115613044.jpg) no-repeat center center/contain;">
+</a></li>
+</ul>
+</div>
+<div class="ban_right">
+<div class="snajiao">
+</div>
+<div class="ban_h">
+正在展出
+</div>
+<a class="prev" href="javascript:void(0)"></a>
+<div class="hd">
+<ul class="ul">
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2026/03/20260311104128318.jpg">
+<a href='/zz/info_17.aspx?itemid=26320' class="hnews_a">锦程：中国丝绸与丝绸之路</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2020/02/20200226160835023.jpg">
+<a href='/zz/info_17.aspx?itemid=26319' class="hnews_a">更衣记：中国时装艺术展（1920s—2010s）</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2020/02/20200226164129273.jpg">
+<a href='/zz/info_17.aspx?itemid=26321' class="hnews_a">从田园到城市：四百年的西方时装</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2024/08/20240813091307159.jpg">
+<a href='/zz/info_17.aspx?itemid=31423' class="hnews_a">天蚕灵机：中国蚕桑丝织技艺非物质文化遗产展</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2024/12/20241216143010011.jpg">
+<a href='/zz/info_17.aspx?itemid=31557' class="hnews_a">绮梦幻真：西方时装数字艺术</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2020/02/20200226165012882.jpg">
+<a href='/zz/info_17.aspx?itemid=26331' class="hnews_a">纺织品文物修复展示馆</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+<li class=" clearfix">
+<div class="margin_box">
+</div>
+<img src="/uploadfiles/2020/02/20200226165200382.jpg">
+<a href='/zz/info_17.aspx?itemid=26330' class="hnews_a">新猷资料馆</a>
+<p class="p">长期展览</p>
+<div class="margin_box">
+</div>
+</li>
+</ul>
+</div>
+<a class="next" href="javascript:void(0)"></a>
+</div>
+</div>
+<script type="text/javascript">
+                $(function () {
+                    if($(window).width() > 1200){
+                        var visnum = 2
+                    } else {
+                        var visnum = 1
+                    }
+                jQuery(".slideBox").slide({ mainCell: ".bd ul", effect: "leftLoop", autoPlay: false, trigger: "click" });
+                jQuery(".slideBox").slide({ mainCell: ".hd ul", effect: "topLoop", autoPlay: false, trigger: "click", vis: visnum });
+                })
+            </script>
+</div>
+</div>
+<div class="homeshow">
+<div class="m clearfix">
+<div class="homeshow_on">
+<div class="hs_h">
+<span>即将展出</span>
+</div>
+<aside class="homeban homeshowban">
+<div class="slider8">
+暂无记录
+</div>
+</aside>
+</div>
+<div class="homeshow_history">
+<div class="hs_h">
+<span>历史展览</span> <a href='/yz/list_18.aspx' class="hs_more">MORE ></a>
+</div>
+<ul class="ul">
+<li>
+<h3 class="h3">
+<a href='/yz/info_18.aspx?itemid=28000'>“一花一世界”丝路文物海报展</a></h3>
+<p class="p">
+展出时间：2020-11-19 至 2025-12-31</p>
+<p class="p">
+展出地点：网上展览</p>
+</li>
+<li>
+<h3 class="h3">
+<a href='/yz/info_18.aspx?itemid=27999'>天上取样：中国丝绸设计素材展</a></h3>
+<p class="p">
+展出时间：2020-06-01 至 2025-12-31</p>
+<p class="p">
+展出地点：网络展览</p>
+</li>
+</ul>
+</div>
+<div class="homeshow_chack">
+<div class="hs_h">
+<span>展览查询</span>
+</div>
+<input type="text" class="hc_input1 " id="inp_start_date" value="日期">
+<input type="date" class="hc_input1 " id="inp_start_date_v">
+<input type="text" class="hc_input1 " id="inp_end_date" value="日期">
+<input type="date" class="hc_input1 " id="inp_end_date_v">
+<input type="text" placeholder="关键字" class="hc_input1" id="hc_input1">
+<input type="button" value=" " class="hc_input2">
+</div>
+</div>
+</div>
+<style type="text/css">
+        #inp_start_date_v, #inp_end_date_v {
+            display: none;
+        }
+    </style>
+<script type="text/javascript">
+        $("#inp_start_date").mousemove(function () {
+            $(this).hide();
+            $("#inp_start_date_v").show()
+        });
+        $("#inp_start_date_v").mouseout(function () {
+            if ($(this).val() == "") {
+                $(this).hide();
+                $("#inp_start_date").show()
+            }
+        })
+        $("#inp_end_date").mousemove(function () {
+            $(this).hide();
+            $("#inp_end_date_v").show()
+        });
+        $("#inp_end_date_v").mouseout(function () {
+            if ($(this).val() == "") {
+                $(this).hide();
+                $("#inp_end_date").show()
+            }
+        })
+
+    </script>
+<script type="text/javascript">
+        $(document).ready(function () {
+            $('.homeshowban .slider8').bxSlider({
+                adaptiveHeight: true,
+                auto: true,
+                mode: 'horizontal',
+                controls: false,
+                startSlides: 0,
+                slideMargin: 0
+            });
+        });
+        $(".hc_input2").click(function () {
+            //var d1 = $(".hc_select2").val();
+            //var d2 = $(".hc_select3").val();
+            var d1 = $("#inp_start_date_v").val();
+            var d2 = $("#inp_end_date_v").val();
+            if (d1 != "" && d2 != "") {
+                var key = $("#hc_input1").val();
+                location.href = "/cn/search2.aspx?d1=" + escape(d1) + "&d2=" + escape(d2) + "&key=" + escape(key);
+            } else {
+                alert("请选择日期");
+            }
+        })
+    </script>
+<div class="home_h">
+<h3 class="h3">动态</h3>
+<em></em>
+</div>
+<div class="homenews">
+<div class="m">
+<ul class="ul clearfix">
+<li>
+<a href='https://mp.weixin.qq.com/s/wennNujXXU0TJKMjxidWOg' class="hn_ahight" target="_blank">
+<img src="/uploadfiles/2026/03/20260310101146278.png"></a>
+<h3 class="h3">
+<a href='/cs/info_164.aspx?itemid=31733&parent'>聚焦文博“她力量”，2026年“三八”国际妇女节学术研讨会在国丝召开</a></h3>
+<p class="p">
+</p>
+<div class="hn_time">
+<span>2026-03-10</span> <a href='/cs/info_164.aspx?itemid=31733&parent'><i class="hn_more"></i></a>
+</div>
+</li>
+<li>
+<a href='https://mp.weixin.qq.com/s/adR6bMqn9GzF1uUehsx23g' class="hn_ahight" target="_blank">
+<img src="/uploadfiles/2026/03/20260306150030812.png"></a>
+<h3 class="h3">
+<a href='/cs/info_164.aspx?itemid=31730&parent'>“以研立馆 行稳致远”，来看国丝2025成绩单之科研篇</a></h3>
+<p class="p">
+</p>
+<div class="hn_time">
+<span>2026-03-06</span> <a href='/cs/info_164.aspx?itemid=31730&parent'><i class="hn_more"></i></a>
+</div>
+</li>
+<li>
+<a href='https://mp.weixin.qq.com/s/EvzCTYybx3zaW35nua5IZQ' class="hn_ahight" target="_blank">
+<img src="/uploadfiles/2026/03/20260306142746922.jpg"></a>
+<h3 class="h3">
+<a href='/cs/info_164.aspx?itemid=31729&parent'>“国丝论道”之“寻隙”篇</a></h3>
+<p class="p">
+</p>
+<div class="hn_time">
+<span>2026-03-06</span> <a href='/cs/info_164.aspx?itemid=31729&parent'><i class="hn_more"></i></a>
+</div>
+</li>
+<li>
+<a href='https://mp.weixin.qq.com/s/-u6YYYov087ujpcqqUabYQ' class="hn_ahight" target="_blank">
+<img src="/uploadfiles/2026/03/20260306142646134.jpg"></a>
+<h3 class="h3">
+<a href='/cs/info_164.aspx?itemid=31728&parent'>“国丝论道”之“探径”篇</a></h3>
+<p class="p">
+</p>
+<div class="hn_time">
+<span>2026-03-06</span> <a href='/cs/info_164.aspx?itemid=31728&parent'><i class="hn_more"></i></a>
+</div>
+</li>
+<li>
+<a href='https://mp.weixin.qq.com/s/ycdkoc8jCTQVnFeNVs7M6w' class="hn_ahight" target="_blank">
+<img src="/uploadfiles/2026/03/20260306142554506.jpg"></a>
+<h3 class="h3">
+<a href='/cs/info_164.aspx?itemid=31727&parent'>“国丝论道”（1）丨 国丝举办2025年学术交流研讨会</a></h3>
+<p class="p">
+</p>
+<div class="hn_time">
+<span>2026-03-06</span> <a href='/cs/info_164.aspx?itemid=31727&parent'><i class="hn_more"></i></a>
+</div>
+</li>
+<li>
+<a href='https://mp.weixin.qq.com/s/lHnmxu-6jNADh9RpVU5VCw' class="hn_ahight" target="_blank">
+<img src="/uploadfiles/2026/03/20260306141628822.jpg"></a>
+<h3 class="h3">
+<a href='/cs/info_164.aspx?itemid=31726&parent'>“国丝馆里迎新春” | 把丝路吉祥带回家，国丝新春社教活动亮相杭州地铁</a></h3>
+<p class="p">
+</p>
+<div class="hn_time">
+<span>2026-03-06</span> <a href='/cs/info_164.aspx?itemid=31726&parent'><i class="hn_more"></i></a>
+</div>
+</li>
+</ul>
+<a href='/xwdtIR/list_9.aspx'>
+<div class="hn_morebtn">
+更多资讯
+</div>
+</a>
+</div>
+</div>
+<div class="homeabout">
+<div class="m">
+<img src="/uploadfiles/2022/04/20220409213337997.png" class="ha_img">
+<div class="ha_hover">
+<h3 class="h3">
+国丝使命</h3>
+<p class="p">
+中国丝绸博物馆是以中国丝绸为核心的丝绸纺织服饰文化遗产收藏、保护、研究、展示、传承、创新、并向公众开放的非营利性常设机构。博物馆以研究为基础夯实丝绸历史、科技保护、传统工艺和当代时尚四大板块，对接国家战略，开展国际合作，服务文化、经济和社会协调发展。</p>
+<a href='/bwggk/index_3.aspx' class="ha_more">查看更多></a>
+</div>
+</div>
+</div>
+<div class="homeedu">
+<div class="m clearfix">
+<a href='/ngcxg/info_11.aspx?itemid=31654'>
+<div class="he_img">
+<img src="/uploadfiles/2025/05/20250523145408598.jpg">
+<div class="he_hover">
+<p class="p">
+共同领略非遗之美，2025“国丝汉服月·天工霓裳”举办<span>></span></p>
+</div>
+</div>
+</a>
+<div class="he_right">
+<h3 class="h3">活动</h3>
+<div class="he_news">
+<div class="slidebox">
+<div class="slider8">
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31654'>共同领略非遗之美，2025“国丝汉服月·天工霓裳”举办</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31485'>2025年“国丝汉服节•天工霓裳”招贤令</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31417'>丝绸之路周 | 2024 “丝路纹样填彩”第四期</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31416'>丝绸之路周 | 2024 “丝路纹样填彩”第三期</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31401'>丝绸之路周｜2024 “丝路纹样填彩”第二期</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31392'>丝绸之路周｜2024 “丝路纹样填彩”期待您的参与！</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=31287'>一例Vol.16丨上海犹太难民纪念馆藏手袋的修复</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=31286'>一文Vol.41｜《本草纲目》中记载的红色染料</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=31285'>一物Vol.58｜刺绣莲塘双雁</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31281'>一技Vol.50｜软萌粽子包</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31280'>一技Vol.49｜冬日围巾</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/ngcxg/info_11.aspx?itemid=31279'>一技Vol.48｜中式便装立领缝制工艺</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=30975'>一问Vol.6｜什么是绫罗绸缎？（下篇）</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=30752'>一物Vol.55｜玛瑙十二曲长杯</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=30739'>一文Vol.38｜目的论视角下的展览标题英译——以中国丝绸博物馆等为例</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=30738'>一文Vol.37｜丝绸之路数字博物馆：开放共享的博物馆数字融合</a></p>
+</div>
+<div class="slide">
+<p class="p">
+<a href='/gskt/info_319.aspx?itemid=28471'>一文Vol.29｜三星堆遗址祭祀坑中丝绸的发现及其意义</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="he_h slidebtn">
+<span>
+<a href='https://www.chinasilkmuseum.com/nhcxg/list_11.aspx'>
+女红传习
+</a>
+</span>
+<em></em>
+<span>
+<a href='https://www.chinasilkmuseum.com/gskt/list_319.aspx'>
+国丝课堂
+</a>
+</span>
+<em></em>
+<span>
+<a href='https://www.chinasilkmuseum.com/jz/list_15.aspx'>
+经纶讲堂
+</a>
+</span>
+</div>
+<div class="he_body">
+<div class="he_item twoitem">
+<a href='/yg/list_13.aspx' class="he_book right">预告 ></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        jQuery(".he_news").slide({mainCell:".slidebox .slider8",autoPlay:true,effect:"topMarquee",vis:3,interTime:50});
+    </script>
+<div class="home_h">
+<h3 class="h3">藏品</h3>
+<em></em>
+</div>
+<div class="homecollect">
+<div class="m">
+<div class="hc_h">
+<span>中国历代</span>
+<span>中国当代</span>
+<span>西方</span>
+<span>民族学</span>
+<span>其他</span>
+</div>
+<div class="hc_list">
+<div class="hc_item">
+<ul class="ul clearfix">
+<li><a href='/zggd/info_21.aspx?itemid=3316&parent'>
+<img src="/uploadfiles/downloadimg/20171229172558390.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=3316&parent'>民国纸制月份广告画</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=3279&parent'>
+<img src="/uploadfiles/downloadimg/20171229154328828.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=3279&parent'>白绸绣桃子围棋腰包</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=3275&parent'>
+<img src="/uploadfiles/downloadimg/20171229154318489.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=3275&parent'>彩绸绣石榴花虫荷包</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=2639&parent'>
+<img src="/uploadfiles/downloadimg/20171229115102599.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=2639&parent'>清玄色地团花蝴蝶纹袍料</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=2416&parent'>
+<img src="/uploadfiles/downloadimg/20171229113701241.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=2416&parent'>缠枝团花绫短袖袍残片</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=2184&parent'>
+<img src="/uploadfiles/downloadimg/20171229112042213.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=2184&parent'>丈青色绉绸夹棉长袍</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=2168&parent'>
+<img src="/uploadfiles/downloadimg/20171229111925000.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=2168&parent'>蜜黄缎彩绣独枝花鸟蝶旗袍</a></p>
+</li>
+<li><a href='/zggd/info_21.aspx?itemid=2133&parent'>
+<img src="/uploadfiles/downloadimg/20171229111733868.jpg"></a>
+<p class="p">
+<a href='/zggd/info_21.aspx?itemid=2133&parent'>大红镶花边小旗袍</a></p>
+</li>
+</ul>
+<a href="/zggd/list_21.aspx" class="hc_more">查看更多></a>
+</div>
+<div class="hc_item">
+<ul class="ul clearfix">
+<li><a href='/zgxd/info_22.aspx?itemid=4245&parent'>
+<img src="/uploadfiles/downloadimg/20180102094127037.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4245&parent'>中国第一部《孙子兵法》全彩印丝绸书</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4244&parent'>
+<img src="/uploadfiles/downloadimg/20180102094123696.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4244&parent'>中国丝织第一书《孙子兵法》上、下卷</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4239&parent'>
+<img src="/uploadfiles/downloadimg/20180102094111232.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4239&parent'>周纠：变---数码织花</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4243&parent'>
+<img src="/uploadfiles/downloadimg/20180102094122820.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4243&parent'>秤杆套装</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4238&parent'>
+<img src="/uploadfiles/downloadimg/20180102094109975.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4238&parent'>“十字挑花”绣品</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4234&parent'>
+<img src="/uploadfiles/downloadimg/20180102094104213.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4234&parent'>“十字挑花”帽子</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4233&parent'>
+<img src="/uploadfiles/downloadimg/20180102094103169.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4233&parent'>黑白像景“远峰如画”</a></p>
+</li>
+<li><a href='/zgxd/info_22.aspx?itemid=4231&parent'>
+<img src="/uploadfiles/downloadimg/20180102094100123.jpg"></a>
+<p class="p">
+<a href='/zgxd/info_22.aspx?itemid=4231&parent'>“西湖平湖秋月”像景</a></p>
+</li>
+</ul>
+<a href="/zgxd/list_22.aspx" class="hc_more">查看更多></a>
+</div>
+<div class="hc_item">
+<ul class="ul clearfix">
+<li><a href='/xf/info_23.aspx?itemid=26574&parent'>
+<img src="/uploadfiles/2018/02/20180228001210647.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26574&parent'>米白色钉珠花卉蕾丝头纱</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26573&parent'>
+<img src="/uploadfiles/2018/02/20180228001124177.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26573&parent'>金属线蕾丝风景图案贴布挂饰</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26572&parent'>
+<img src="/uploadfiles/2018/02/20180228001045238.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26572&parent'>米白色立体花卉圆形蕾丝垫子</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26571&parent'>
+<img src="/uploadfiles/2018/02/20180228001004800.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26571&parent'>米白色植物花卉刺绣蕾丝垫子</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26570&parent'>
+<img src="/uploadfiles/2018/02/20180228000916783.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26570&parent'>白色花卉纹蕾丝上衣</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26569&parent'>
+<img src="/uploadfiles/2018/02/20180228000741218.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26569&parent'>白色植物纹刺绣蕾丝衬衫</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26568&parent'>
+<img src="/uploadfiles/2018/02/20180228000623450.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26568&parent'>白色花卉纹蕾丝短上衣</a></p>
+</li>
+<li><a href='/xf/info_23.aspx?itemid=26567&parent'>
+<img src="/uploadfiles/2018/02/20180228000448260.jpg"></a>
+<p class="p">
+<a href='/xf/info_23.aspx?itemid=26567&parent'>米白色花卉纹蕾丝裙</a></p>
+</li>
+</ul>
+<a href="/xf/list_23.aspx" class="hc_more">查看更多></a>
+</div>
+<div class="hc_item">
+<ul class="ul clearfix">
+<li><a href='/mzx/info_24.aspx?itemid=4272&parent'>
+<img src="/uploadfiles/downloadimg/20180102100420164.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4272&parent'>黄平高坡苗族挂包</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4273&parent'>
+<img src="/uploadfiles/downloadimg/20180102100423439.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4273&parent'>黎平县大稼黑苗女包头</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4271&parent'>
+<img src="/uploadfiles/downloadimg/20180102100415571.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4271&parent'>台江县施洞“老鼠提亲”壁挂</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4275&parent'>
+<img src="/uploadfiles/downloadimg/20180102100430787.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4275&parent'>雷山苗族女袖衣口</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4267&parent'>
+<img src="/uploadfiles/downloadimg/20180102100402103.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4267&parent'>从江县贯洞女盛装（侗族）</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4274&parent'>
+<img src="/uploadfiles/downloadimg/20180102100427066.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4274&parent'>贵州苗族背带</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4266&parent'>
+<img src="/uploadfiles/downloadimg/20180102100358537.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4266&parent'>贵州凯里亻革 族背带</a></p>
+</li>
+<li><a href='/mzx/info_24.aspx?itemid=4265&parent'>
+<img src="/uploadfiles/downloadimg/20180102100350325.jpg"></a>
+<p class="p">
+<a href='/mzx/info_24.aspx?itemid=4265&parent'>广西三江侗族女服</a></p>
+</li>
+</ul>
+<a href="/mzx/list_24.aspx" class="hc_more">查看更多></a>
+</div>
+<div class="hc_item">
+<ul class="ul clearfix">
+暂无记录
+</ul>
+<a href="/list_302.aspx" class="hc_more">查看更多></a>
+</div>
+</div>
+</div>
+</div>
+<script>
+        $(document).ready(function (e) {
+            //藏品选项卡JS
+            $(".hc_h span").eq(0).addClass("hc_active");
+            $(".hc_list .hc_item").eq(0).show();
+            $(".hc_h span").click(function () {
+                $(".hc_h span").eq($(this).index()).addClass("hc_active").siblings().removeClass('hc_active');
+                $(".hc_list .hc_item").hide().eq($(this).index()).show();
+
+            });
+        });
+    </script>
+<div class="home_h">
+<h3 class="h3">学术</h3>
+<em></em>
+</div>
+<div class="home_academic">
+<div class="m">
+<div class="hac_img">
+<img src="/uploadfiles/2017/11/201711151142244224.jpg">
+<div class="hac_list">
+<ul class="ul clearfix">
+<li><a href='https://www.chinasilkmuseum.com/zjwt/list_27.aspx'>
+<img src="/uploadfiles/2017/11/201711151147164716.png"></a>
+<p class="p">
+<a href='https://www.chinasilkmuseum.com/zjwt/list_27.aspx'>专家舞台</a></p>
+</li>
+<li><a href='https://www.chinasilkmuseum.com/xsgk/list_26.aspx'>
+<img src="/uploadfiles/2017/11/20171115114700470.png"></a>
+<p class="p">
+<a href='https://www.chinasilkmuseum.com/xsgk/list_26.aspx'>学术舞台</a></p>
+</li>
+<li><a href='https://www.chinasilkmuseum.com/xscg/list_28.aspx'>
+<img src="/uploadfiles/2017/11/201711151145454545.png"></a>
+<p class="p">
+<a href='https://www.chinasilkmuseum.com/xscg/list_28.aspx'>学术成果</a></p>
+</li>
+<li><a href='https://www.chinasilkmuseum.com/kyjd/info_30.aspx?itemid=5412&lcid=79'>
+<img src="/uploadfiles/2017/11/201711151146364636.png"></a>
+<p class="p">
+<a href='https://www.chinasilkmuseum.com/kyjd/info_30.aspx?itemid=5412&lcid=79'>生态标本库...</a></p>
+</li>
+<li><a href='https://www.chinasilkmuseum.com/kyjd/list_30.aspx?lpid=86&lcid=89'>
+<img src="/uploadfiles/2017/11/201711151145214521.png"></a>
+<p class="p">
+<a href='https://www.chinasilkmuseum.com/kyjd/list_30.aspx?lpid=86&lcid=89'>科研基地</a></p>
+</li>
+<li><a href='https://www.chinasilkmuseum.com/kyjd/list_30.aspx?lpid=86&lcid=87'>
+<img src="/uploadfiles/2017/11/201711151144504450.png"></a>
+<p class="p">
+<a href='https://www.chinasilkmuseum.com/kyjd/list_30.aspx?lpid=86&lcid=87'>学术资源</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="home_h">
+<h3 class="h3">文创</h3>
+<em></em>
+</div>
+<div class="Floor001642 home_art" data-role="part">
+<div class="m">
+<div class="hart_ban">
+<div class="list">
+</div>
+<div class="copy" style="display: none;">
+<ul class="ul">
+<li><a href='/jdwc/info_34.aspx?itemid=26817&parent'>
+<img src="/uploadfiles/2018/09/20180921153003684.png"></a> <a href='/jdwc/info_34.aspx?itemid=26817&parent'>
+<h1 class="dot">
+花蝶纹款沙发套抱枕套</h1>
+</a></li>
+<li><a href='/jdwc/info_34.aspx?itemid=26816&parent'>
+<img src="/uploadfiles/2018/09/20180921093152654.png"></a> <a href='/jdwc/info_34.aspx?itemid=26816&parent'>
+<h1 class="dot">
+花蝶飞鸟纹文化衫</h1>
+</a></li>
+<li><a href='/jdwc/info_34.aspx?itemid=26794&parent'>
+<img src="/uploadfiles/2018/09/20180906165528417.jpg"></a> <a href='/jdwc/info_34.aspx?itemid=26794&parent'>
+<h1 class="dot">
+蚕桑故事系列IPAD包</h1>
+</a></li>
+<li><a href='/jdwc/info_34.aspx?itemid=26793&parent'>
+<img src="/uploadfiles/2018/09/20180906164809630.png"></a> <a href='/jdwc/info_34.aspx?itemid=26793&parent'>
+<h1 class="dot">
+小鹿文化衫</h1>
+</a></li>
+<li><a href='/jdwc/info_34.aspx?itemid=26792&parent'>
+<img src="/uploadfiles/2018/09/20180906162706224.png"></a> <a href='/jdwc/info_34.aspx?itemid=26792&parent'>
+<h1 class="dot">
+青枝丽叶系列鼠标垫</h1>
+</a></li>
+<li><a href='/jdwc/info_34.aspx?itemid=26791&parent'>
+<img src="/uploadfiles/2018/09/20180906162430612.png"></a> <a href='/jdwc/info_34.aspx?itemid=26791&parent'>
+<h1 class="dot">
+毛毡文件夹</h1>
+</a></li>
+</ul>
+</div>
+</div>
+<a href='/jlt/list_33.aspx' class="hart_more">查看更多 ></a>
+</div>
+</div>
+<script>
+        //文创轮播图JS
+        $(function ($) {
+            $(window).on("resize", function (e) {
+                var w_Floor001642 = $(window).width()
+                if (w_Floor001642 <= 768) {
+                    if (w_Floor001642 <= 640) {
+                        if (w_Floor001642 <= 480) {
+                            Floor001642(1)
+                        } else {
+                            Floor001642(3)
+                        }
+                    } else {
+                        Floor001642(4)
+                    }
+                } else {
+                    Floor001642(5)
+                }
+
+            }).trigger("resize");
+        });
+        function Floor001642(num) {
+            var html_Floor001642 = $(".Floor001642 .copy").html();
+            $(".Floor001642 .list").html(html_Floor001642);
+            $('.Floor001642 .list ul').bxSlider({
+                slideWidth: 480, auto: true, pager: true, speed: 500, moveSlides: 1,
+                minSlides: num,
+                maxSlides: num,
+                nextText: '<span class="glyphicon glyphicon-menu-right"></span>',
+                prevText: '<span class="glyphicon glyphicon-menu-left"></span>',
+            });
+        }
+    </script>
+<footer class="footer">
+<div class="m">
+<div class="footer_nav">
+<ul class="ul clearfix">
+<li><a href='/bwggk/index_3.aspx' class="nav_a">概况</a></li>
+<li><a href='/xwdtIR/list_9.aspx' class="nav_a">动态</a></li>
+<li><a href='/ngcxg/list_11.aspx' class="nav_a">活动</a></li>
+<li><a href='/zz/list_17.aspx' class="nav_a">展览</a></li>
+<li><a href='/zggd/list_21.aspx' class="nav_a">藏品</a></li>
+<li><a href='/jlt/list_33.aspx' class="nav_a">文创</a></li>
+<li><a href='/jdgs/index_279.aspx' class="nav_a">科研基地</a></li>
+<li><a href='/gjslzx/list_305.aspx' class="nav_a">相关机构</a></li>
+</ul>
+</div>
+<div class="footer_nav2">
+<ul class="ul clearfix">
+<li>
+<dl>
+<dd><a href='/bwggk/index_3.aspx'>关于国丝</a></dd>
+<dd><a href='/xsgk/list_26.aspx'>学术概况</a></dd>
+<dd>
+<a href='/gwgk/list_4.aspx?cid=628'>
+馆务公开
+</a>
+</dd>
+<dd><a href='/jgzc/list_5.aspx'>机构组成</a></dd>
+<dd><a href='/cgjyy/list_6.aspx'>参观及预约</a></dd>
+<dd><a href='/zcbwg/list_7.aspx'>支持国丝</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/xwdtIR/list_9.aspx">国丝公告</a></dd>
+<dd><a href="/cs/list_164.aspx">馆内新闻</a></dd>
+<dd><a href="/list_373.aspx">文博要闻</a></dd>
+<dd><a href="/cs/list_168.aspx">社会报道</a></dd>
+<dd><a href="/yg/list_13.aspx">活动预告</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/ngcxg/list_11.aspx">女红传习</a></dd>
+<dd><a href="/jz/list_15.aspx">经纶讲堂</a></dd>
+<dd><a href="/gszy/list_328.aspx">国丝之夜</a></dd>
+<dd><a href="/list_151.aspx">国丝研学</a></dd>
+<dd><a href="/gskt/list_319.aspx">国丝课堂</a></dd>
+<dd><a href="/sljxy/list_291.aspx">丝路进校园</a></dd>
+<dd><a href="/gsjr/list_292.aspx">国丝节日</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/zz/list_17.aspx">在展</a></dd>
+<dd><a href="/yz/list_18.aspx">已展</a></dd>
+<dd><a href="/jzNX/list_19.aspx">将展</a></dd>
+<dd><a href="/Cloudzl/list_367.aspx">云上展览</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/zggd/list_21.aspx">中国历代</a></dd>
+<dd><a href="/zgxd/list_22.aspx">中国当代</a></dd>
+<dd><a href="/xf/list_23.aspx">西方</a></dd>
+<dd><a href="/mzx/list_24.aspx">民族学</a></dd>
+<dd><a href="/list_302.aspx">其他</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/jlt/list_33.aspx">经纶堂</a></dd>
+<dd><a href="/jdwc/list_34.aspx">锦道</a></dd>
+<dd><a href="/list_300.aspx">微店</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href='/jdgs/index_279.aspx'>基地概况</a></dd>
+<dd id="topId296"><a href="/gzzd/list_296.aspx">规章制度</a></dd>
+<dd id="topId297"><a href="/gzz/list_297.aspx">工作站</a></dd>
+<dd id="topId213"><a href="/kyxm/list_213.aspx">科研项目</a></dd>
+<dd id="topId211"><a href="/hzjl/list_211.aspx">交流合作</a></dd>
+<dd id="topId212"><a href="/jsfw/list_212.aspx">技术服务</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd id="topId305"><a href="/gjslzx/list_305.aspx">国际丝路中心</a></dd>
+<dd id="topId306"><a href="/bxfzzwh/list_306.aspx">博协服装设计专委会</a></dd>
+<dd id="topId307"><a href="/gjscxy/list_307.aspx">国际丝绸学院</a></dd>
+<dd id="topId308"><a href="/fylm/list_308.aspx">非遗联盟</a></dd>
+<dd id="topId309"><a href="/bwgf/list_309.aspx">博物工坊</a></dd>
+</dl>
+</li>
+</ul>
+</div>
+<div class="footer_share bdsharebuttonbox clearfix">
+<span class="footer_span4 gotop"></span>
+<span class="footer_span5 gotop"></span>
+</div>
+<div class="links">
+<a href='/wzdt/index_38.aspx' target="_blank">网站地图</a><em></em>
+<a href='/flsm/index_39.aspx' target="_blank">法律声明</a><em></em>
+<a href='/yqlj/list_40.aspx' target="_blank">友情链接</a><em></em>
+<a href='https://tongji.baidu.com/web/welcome/login' target="_blank">流量统计</a>
+</div>
+<div class="copyright">
+<span>© 2012 中国丝绸博物馆 版权所有</span>
+<span>
+<a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备05027391号-1 </a>
+DESIGNED BY <a href="http://www.wanhu.com.cn" target="_blank">Wanhu</a>.</span>
+<div>
+<p class="p1">浙公网安备：33019902000116<script type="text/javascript">document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript src='http://dcs.conac.cn/js/12/000/0000/40683746/CA120000000406837460002.js' type='text/javascript'%3E%3C/script%3E"));</script></p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    $(function () {
+
+        $('.gotop').click(function () {
+            $('html ,body').animate({ scrollTop: 0 }, 500);
+            return false;
+        });
+    });
+
+</script>
+<style type="text/css">
+	.copyright .p1{;padding-left: 25px;background:url(/uploadfiles/ii.png) no-repeat; color: #747474; display: inline-block;}
+	#imgConac{margin-left: 20px;}
+
+    #codeBg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background-color: rgba(0, 0, 0, 0.17);
+        z-index: 10;
+        top: 0;
+    }
+
+        #codeBg .codebox {
+            background: white;
+            width: 200px;
+            text-align: center;
+            padding: 20px 0;
+            margin: 140px auto;
+            border-radius: 8px;
+            position: relative;
+        }
+
+            #codeBg .codebox .close {
+                position: absolute;
+                font-size: 16px;
+                right: 12px;
+                top: 8px;
+                cursor: pointer;
+            }
+    #codeBg .codebox span{display: block;text-align: center;}
+
+</style>
+<div id="codeBg">
+<div class="codebox">
+<img src="/uploadfiles/2018/03/20180319134147716.jpg" />
+<span>关注我们</span>
+<i class="close">×</i>
+</div>
+</div>
+<script type="text/javascript">
+    $("#codeBg .codebox .close").click(function () {
+        $("#codeBg").css("display", "none");
+    });
+</script>
+<script>
+    var pagenum = '';
+    if (pagenum == "") {
+        $("#pageNum1").addClass("a_cur")
+    } else {
+        $("#pageNum" + pagenum).addClass("a_cur")
+    }
+
+
+
+    $(".Pages").find("a").each(function () {
+        var url = $(this).attr("href");
+        url = url.replace('.html', '');
+        if (url.indexOf("page") >= 0) {
+            var page = '';
+            var arr = url.split('_');
+            for (let i = 0; i < arr.length; i++) {
+                if (!isNaN(arr[i])) {
+                    page = arr[i]
+                }
+            }
+            var url2 = arr[0] + "_page_" + page + ".html";
+            $(this).attr("href", url2);
+        }
+    })
+	
+	$('img').bind('error', function () {
+		$(this).attr('src', '/uploadfiles/nopic.jpg');
+		$(this).hide()
+	});
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7f1971daeee2771c686d2ee8f9b361b4";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</body>
+</html>

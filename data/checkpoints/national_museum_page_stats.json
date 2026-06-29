@@ -1,0 +1,147 @@
+{
+  "total_pages": 18,
+  "total_unique_detail_urls": 340,
+  "cross_page_duplicates": 340,
+  "page_stats": [
+    {
+      "page": 1,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41158
+    },
+    {
+      "page": 2,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41313
+    },
+    {
+      "page": 3,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41308
+    },
+    {
+      "page": 4,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41218
+    },
+    {
+      "page": 5,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41107
+    },
+    {
+      "page": 6,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41188
+    },
+    {
+      "page": 7,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41351
+    },
+    {
+      "page": 8,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41311
+    },
+    {
+      "page": 9,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41399
+    },
+    {
+      "page": 10,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41155
+    },
+    {
+      "page": 11,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41304
+    },
+    {
+      "page": 12,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41066
+    },
+    {
+      "page": 13,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41283
+    },
+    {
+      "page": 14,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41072
+    },
+    {
+      "page": 15,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41040
+    },
+    {
+      "page": 16,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41112
+    },
+    {
+      "page": 17,
+      "raw_links": 40,
+      "unique_this_page": 20,
+      "cross_page_duplicates": 20,
+      "http_status": 200,
+      "body_bytes": 41234
+    },
+    {
+      "page": 18,
+      "error": "HTTPSConnectionPool(host='www.chnmuseum.cn', port=443): Max retries exceeded wit"
+    }
+  ]
+}

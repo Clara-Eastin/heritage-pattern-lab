@@ -1,0 +1,1031 @@
+{
+  "total_samples": 31,
+  "results": [
+    {
+      "sample_id": 1,
+      "page": 2,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202209/t20220901_257153.shtml",
+      "artifact_name": {
+        "extracted": "鸟兽纹青铜镜",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "青铜器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "青铜",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "厚0.35厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 256,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 2,
+      "page": 3,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202208/t20220810_256913.shtml",
+      "artifact_name": {
+        "extracted": "彩绘武服陶俑",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "贞观",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高69厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 847,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 3,
+      "page": 1,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/201812/t20181218_28215.shtml",
+      "artifact_name": {
+        "extracted": "璧",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "良渚文化",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "玉石器",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "玉石",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "description_length": 352,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 4,
+      "page": 5,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211025_251825.shtml",
+      "artifact_name": {
+        "extracted": "错金银马首形青铜䡇",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "战国时期",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "青铜器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "青铜",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高8.8厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 588,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 4,
+      "page": 5,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211025_251825.shtml",
+      "error": "'gbk' codec can't encode character '\\u4847' in position 34: illegal multibyte sequence"
+    },
+    {
+      "sample_id": 5,
+      "page": 1,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202209/t20220926_257388.shtml",
+      "artifact_name": {
+        "extracted": "卧蚕纹璜",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "综合器物",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "综合",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高8.3厘米；口径1.9厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 158,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 6,
+      "page": 4,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202203/t20220322_254461.shtml",
+      "artifact_name": {
+        "extracted": "铜钵",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "石刻",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "石",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高6.5厘米；口径21.2厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 213,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 7,
+      "page": 1,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202210/t20221017_257497.shtml",
+      "artifact_name": {
+        "extracted": "陶马",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "战国时期",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高215厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 488,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 8,
+      "page": 3,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202208/t20220804_256880.shtml",
+      "artifact_name": {
+        "extracted": "《吉祥遍至口合本续》",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "金银器",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "金银",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高39厘米；口径30.5厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 517,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 9,
+      "page": 1,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202209/t20220926_257404.shtml",
+      "artifact_name": {
+        "extracted": "缀玉覆面",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "周代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "玉石器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "玉石",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高48厘米；口径19厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 341,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 10,
+      "page": 4,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202203/t20220322_254494.shtml",
+      "artifact_name": {
+        "extracted": "蟠螭纹铜镜",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "青铜器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "青铜",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "厚0.6厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 333,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 11,
+      "page": 5,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252267.shtml",
+      "artifact_name": {
+        "extracted": "三彩釉陶牵马俑",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "唐代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高45.3厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 415,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 12,
+      "page": 23,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252216.shtml",
+      "artifact_name": {
+        "extracted": "青黄釉绘蓝兰草瓷盘",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "唐代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高4.1厘米；口径15.5厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 388,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 13,
+      "page": 22,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252237.shtml",
+      "artifact_name": {
+        "extracted": "青白釉瓷牛车",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "先秦",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高11.6厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 827,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 14,
+      "page": 23,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252209.shtml",
+      "artifact_name": {
+        "extracted": "越窑青瓷罂",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "唐代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高30.5厘米；口径19.3厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 353,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 15,
+      "page": 20,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252281.shtml",
+      "artifact_name": {
+        "extracted": "越窑青瓷碗",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "中唐",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高5.8厘米；口径12厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 284,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 16,
+      "page": 24,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252194.shtml",
+      "artifact_name": {
+        "extracted": "“上京”残砖",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "砖瓦",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "砖瓦",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高14.5厘米；口径18.8厘米；厚4.3厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 262,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 17,
+      "page": 21,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252262.shtml",
+      "artifact_name": {
+        "extracted": "彩绘伏睡女陶俑",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "唐代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高11厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 350,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 18,
+      "page": 25,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252160.shtml",
+      "artifact_name": {
+        "extracted": "白瓷鸡首壶",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "魏晋南北朝",
+        "raw": "三国",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高27.4厘米；口径7.1厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 589,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 19,
+      "page": 20,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252280.shtml",
+      "artifact_name": {
+        "extracted": "越窑青瓷瓜棱执壶",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "晚唐",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高22.6厘米；口径10.2厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 446,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 20,
+      "page": 21,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252253.shtml",
+      "artifact_name": {
+        "extracted": "提梁银锅",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "隋唐五代",
+        "raw": "唐代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "青铜器",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "青铜",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高18.5厘米；口径19.3厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 306,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 21,
+      "page": 24,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252192.shtml",
+      "artifact_name": {
+        "extracted": "武士铜像",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "综合器物",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "综合",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高4.5厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 219,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 22,
+      "page": 52,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202104/t20210414_249707.shtml",
+      "artifact_name": {
+        "extracted": "彩绘骑马女陶俑",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高38厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 352,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 23,
+      "page": 53,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202008/t20200824_247237.shtml",
+      "artifact_name": {
+        "extracted": "双格石研磨盘",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "仰韶文化",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "石刻",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "石",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高17.5厘米；口径14.4厘米；厚4.2厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 596,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 24,
+      "page": 52,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202104/t20210413_249694.shtml",
+      "artifact_name": {
+        "extracted": "玻璃杯",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "秦汉",
+        "raw": "西汉",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "织绣",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "织绣",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高3.4厘米；口径5.9厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 433,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 25,
+      "page": 52,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202104/t20210413_249699.shtml",
+      "artifact_name": {
+        "extracted": "双髻女陶俑",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高39.5厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 208,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 26,
+      "page": 52,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202104/t20210413_249697.shtml",
+      "artifact_name": {
+        "extracted": "拱手女陶俑",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "陶瓷器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "陶瓷",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高35厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 173,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 27,
+      "page": 52,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202104/t20210413_249690.shtml",
+      "artifact_name": {
+        "extracted": "青铜染器",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "",
+        "raw": "",
+        "source": "",
+        "is_inferred": false
+      },
+      "artifact_category": {
+        "extracted": "青铜器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "青铜",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高13厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 220,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 28,
+      "page": 50,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202104/t20210416_249764.shtml",
+      "artifact_name": {
+        "extracted": "龙凤玉佩",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "新石器时代",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "玉石器",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "material": {
+        "extracted": "玉石",
+        "source": "name_infer",
+        "is_inferred": false
+      },
+      "dimensions": {
+        "extracted": "高11.5厘米；口径4.5厘米；厚0.4厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 664,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 29,
+      "page": 53,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202008/t20200824_247258.shtml",
+      "artifact_name": {
+        "extracted": "青瓷香熏",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "战国时期",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "青铜器",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "青铜",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高19.5厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 501,
+      "collection_number": "",
+      "museum_id": "M003"
+    },
+    {
+      "sample_id": 30,
+      "page": 53,
+      "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202008/t20200824_247236.shtml",
+      "artifact_name": {
+        "extracted": "小口尖底陶瓶",
+        "source": "title_tag",
+        "is_inferred": false
+      },
+      "dynasty_group": {
+        "extracted": "先秦",
+        "raw": "仰韶文化",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "artifact_category": {
+        "extracted": "综合器物",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "material": {
+        "extracted": "综合",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "dimensions": {
+        "extracted": "高46.2厘米；口径5.7厘米",
+        "source": "description_regex",
+        "is_inferred": true
+      },
+      "description_length": 483,
+      "collection_number": "",
+      "museum_id": "M003"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "description": "纹样视觉主导度(MVDI)权重配置。所有权重总和必须为1。",
+  "weights": {
+    "area_ratio": 0.45,
+    "fusion_confidence": 0.25,
+    "text_evidence": 0.20,
+    "repetition": 0.10
+  },
+  "thresholds": {
+    "primary": 0.70,
+    "secondary": 0.40
+  },
+  "missing_dimension_policy": "renormalize_available_weights",
+  "renormalize_description": "缺失某维度时，排除该维度权重，对剩余有效维度权重求和后重新归一化: w_i' = w_i / sum(w_valid)。至少需要2个有效维度。"
+}

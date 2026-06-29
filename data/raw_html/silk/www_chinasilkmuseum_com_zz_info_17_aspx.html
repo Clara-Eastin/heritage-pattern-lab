@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="Author" content="万户网络设计制作" />
+<title>锦程：中国丝绸与丝绸之路-中国丝绸博物馆</title>
+<meta name="keywords" content="中国丝绸博物馆" />
+<meta name="Description" content="中国丝绸博物馆" />
+<link rel="stylesheet" type="text/css" href="/cn/css/theme.min.css">
+<link rel="stylesheet" type="text/css" href="/cn/css/jquery.bxslider.css">
+<link rel="stylesheet" href="/cn/css/glyphicon.css" />
+<link rel="stylesheet" type="text/css" href="/cn/css/whir_css.css">
+<script src="/cn/scripts/jquery-3.6.0.min.js"></script>
+<script src="/cn/scripts/jquery-migrate-1.4.1.min.js"></script>
+<!--[if lt IE 9]>
+  <script src="/cn/scripts/html5shiv3.7.3.min.js"></script>
+  <script src="/cn/scripts/respondv1.4.2.min.js"></script>
+<![endif]-->
+<script>
+    //判断访问设备，方便后面针对不同设备调用代码
+    var dev = "";
+    if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+        //设备为移动端
+        dev = "mobile";
+        $("html").addClass("mobile");
+    }
+    else {
+        //设备为pc
+        dev = "pc";
+        $("html").addClass("pc");
+    }
+
+    //定义设备宽度和高度
+    var dw = $(window).width(),
+	    dh = $(window).height();
+
+    //console.log("当前使用设备为：" + dev + "||设备宽度为：" + dw + "||设备高度为：" + dh);
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?88249fa0632e7cd27a66cab9956af42f";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script>
+        //定义栏目ID
+        var navID = 4,
+    	    menuID ='17';
+    </script>
+<link rel="stylesheet" type="text/css" href="/cn/css/owl.carousel.css"/>
+<script type="text/javascript" src="/cn/scripts/owl.carousel.js"></script>
+</head>
+<body>
+<header class="header">
+<div class="m clearfix">
+<a class="logo" href='/index.aspx'><img src="/uploadfiles/2017/11/201711141339253925.png"></a>
+<div class="nav-btn"><span class="glyphicon glyphicon-list"></span></div>
+<div class="mainnav">
+<ul class="ul clearfix">
+<li id="nav1"><a href='/bwggk/index_3.aspx' class="nav_a">概况</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href='/bwggk/index_3.aspx'>关于国丝</a></dd>
+<dd><a href='/xsgk/list_26.aspx'>学术概况</a></dd>
+<dd>
+<a href='/gwgk/list_4.aspx?cid=628'>
+馆务公开
+</a>
+</dd>
+<dd><a href='/jgzc/list_5.aspx'>机构组成</a></dd>
+<dd><a href='/cgjyy/list_6.aspx'>参观及预约</a></dd>
+<dd><a href='/zcbwg/list_7.aspx'>支持国丝</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav2"><a href='/xwdtIR/list_9.aspx' class="nav_a">动态</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/xwdtIR/list_9.aspx">国丝公告</a></dd>
+<dd><a href="/cs/list_164.aspx">馆内新闻</a></dd>
+<dd><a href="/list_373.aspx">文博要闻</a></dd>
+<dd><a href="/cs/list_168.aspx">社会报道</a></dd>
+<dd><a href="/yg/list_13.aspx">活动预告</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav3"><a href='/ngcxg/list_11.aspx' class="nav_a">活动</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/ngcxg/list_11.aspx">女红传习</a></dd>
+<dd><a href="/jz/list_15.aspx">经纶讲堂</a></dd>
+<dd><a href="/gszy/list_328.aspx">国丝之夜</a></dd>
+<dd><a href="/list_151.aspx">国丝研学</a></dd>
+<dd><a href="/gskt/list_319.aspx">国丝课堂</a></dd>
+<dd><a href="/sljxy/list_291.aspx">丝路进校园</a></dd>
+<dd><a href="/gsjr/list_292.aspx">国丝节日</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav4"><a href='/zz/list_17.aspx' class="nav_a">展览</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/zz/list_17.aspx">在展</a></dd>
+<dd><a href="/yz/list_18.aspx">已展</a></dd>
+<dd><a href="/jzNX/list_19.aspx">将展</a></dd>
+<dd><a href="/Cloudzl/list_367.aspx">云上展览</a></dd>
+</dl>
+</div>
+</div>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav5"><a href='/zggd/list_21.aspx' class="nav_a">藏品</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/zggd/list_21.aspx">中国历代</a></dd>
+<dd><a href="/zgxd/list_22.aspx">中国当代</a></dd>
+<dd><a href="/xf/list_23.aspx">西方</a></dd>
+<dd><a href="/mzx/list_24.aspx">民族学</a></dd>
+<dd><a href="/list_302.aspx">其他</a></dd>
+</dl>
+</div>
+</div>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav7"><a href='/jlt/list_33.aspx' class="nav_a">文创</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd><a href="/jlt/list_33.aspx">经纶堂</a></dd>
+<dd><a href="/jdwc/list_34.aspx">锦道</a></dd>
+<dd><a href="/list_300.aspx">微店</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav9"><a href='/jdgs/index_279.aspx' class="nav_a">科研基地</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd id="topId327"><a href='/jdgs/index_279.aspx'>基地概况</a></dd>
+<dd id="topId296"><a href="/gzzd/list_296.aspx">规章制度</a></dd>
+<dd id="topId297"><a href="/gzz/list_297.aspx">工作站</a></dd>
+<dd id="topId213"><a href="/kyxm/list_213.aspx">科研项目</a></dd>
+<dd id="topId211"><a href="/hzjl/list_211.aspx">交流合作</a></dd>
+<dd id="topId212"><a href="/jsfw/list_212.aspx">技术服务</a></dd>
+</dl>
+</div>
+</div>
+</li>
+<li id="nav10"><a href='/gjslzx/list_305.aspx' class="nav_a">相关机构</a><em></em>
+<div class="navdown">
+<div class="m">
+<dl class="clearfix">
+<dd id="topId305"><a href="/gjslzx/list_305.aspx">国际丝路中心</a></dd>
+<dd id="topId306"><a href="/bxfzzwh/list_306.aspx">博协服装设计专委会</a></dd>
+<dd id="topId307"><a href="/gjscxy/list_307.aspx">国际丝绸学院</a></dd>
+<dd id="topId308"><a href="/fylm/list_308.aspx">非遗联盟</a></dd>
+<dd id="topId309"><a href="/bwgf/list_309.aspx">博物工坊</a></dd>
+</dl>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="top_right">
+<div class="top_share clearfix">
+<span class="top_i4"><a href='/index_en.html'>En</a></span>
+<a class="top_i3" href='https://weibo.com/87035150' target="_blank"></a>
+<a class="top_i2" onclick="javascript: $('#codeBg').css('display','block')"></a>
+<a href="/cn/CalendarPrediction.aspx"><span class="top_i1"></span></a>
+<a href='/cgjyy/list_6.aspx'><span class="top_i0">预约</span></a>
+</div>
+<div class="sBox">
+<a href='/gjss/index_222.aspx' class="gjsearch">高级搜索</a>
+<div class="top_search">
+<input type="text" id="key" class="top_input1" value="输入关键字..." onblur="if(this.value=='')this.value='输入关键字...';" onfocus="if(this.value=='输入关键字...')this.value='';" onkeydown="entersearch('key','输入关键字...','请输入关键字！','/cn/search.aspx?key=')">
+<input type="button" onclick="GoSearchUrl('key','输入关键字...','请输入关键字！','/cn/search.aspx?key=')" class="top_input2" />
+</div>
+</div>
+</div>
+<span class="top_is"></span> <a href='/gjss/index_222.aspx' class="top_isGJ">高级搜索</a>
+</div>
+</header>
+<script>
+    $(document).ready(function (e) {
+		$("#topId215").find("a").attr("href","/jdjj/list_215_lcid_640.html")
+        //导航选中
+        $("#nav" + navID).addClass("onnav");
+
+
+        $('.nav-btn').click(function () {
+            $('.mainnav').slideToggle();
+        })
+        $('.top_is').click(function () {
+            $('.top_search').slideToggle();
+        })
+
+
+        $('.mobile .nav_a').click(function () {
+            $(this).siblings('.navdown').slideToggle();
+            $(this).parent('li').siblings('li').children('.navdown').slideUp();
+        })
+
+    });
+</script>
+<script type="text/javascript">
+    //this function do not use jquery for honner page?
+    function GoSearchUrl(id, searchinputvalue, tip, href) {
+        var searchinput = document.getElementById(id);
+        if (searchinput.value == "" || searchinput.value == searchinputvalue) {
+            alert(tip);
+            searchinput.focus();
+            return false;
+        }
+        if (searchinput.value.length > 50) {
+            alert("输入的关键字字数不要过多！");
+            searchinput.focus();
+            return false;
+        }
+        CheckString(searchinput.value, href);
+    }
+
+    function GoSreach(rs, href) {
+        window.location =href+escape(rs);
+        return true;
+    }
+
+    function entersearch(id, searchinputvalue, tip, href) {
+        var event = window.event || arguments.callee.caller.arguments[0];
+        if (event.keyCode == 13) {
+            GoSearchUrl(id, searchinputvalue, tip, href);
+        }
+    }
+    function CheckString(s, href) {
+        var pattern = new RegExp("[`~!@#$^&*()=|{}':;',\\[\\].<>/?~！@#￥……&*（）—|{}【】‘；：”“'。，、？]")
+        var rs = "";
+        for (var i = 0; i < s.length; i++) {
+            rs = rs + s.substr(i, 1).replace(pattern, '');
+        }
+        if (rs == "") {
+            alert("不能输入特殊字符！");
+            return false;
+        }
+        else {
+            GoSreach(rs, href);
+        }
+    }
+</script>
+<aside class="sideban sideban_pc" style="background: url(/uploadfiles/2018/01/20180105110942942.jpg) no-repeat center center;"></aside>
+<aside class="sideban sideban_mobile">
+<img src="/uploadfiles/2018/01/201801051110551055.jpg">
+</aside>
+<div class="about">
+<div class="m">
+<div class="about_menu">
+<div class="menu_ul">
+<ul class="ul clearfix">
+<li id="menu17"><a href="/zz/list_17.aspx">在展</a></li>
+<li id="menu18"><a href="/yz/list_18.aspx">已展</a></li>
+<li id="menu19"><a href="/jzNX/list_19.aspx">将展</a></li>
+<li id="menu367"><a href="/Cloudzl/list_367.aspx">云上展览</a></li>
+</ul>
+</div>
+</div>
+<script>
+    $(document).ready(function (e) {
+        //导航选中
+        $("#menu" + menuID).addClass("onnav");
+    });
+</script>
+<div class="zlImg">
+<img class="Img" src=""/>
+<div class="owl-carousel owl-theme">
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574815609740.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574815609740.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574817450785.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574817450785.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574820868300.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574820868300.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574823987430.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574823987430.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574826246849.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574826246849.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574829319791.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574829319791.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574831032613.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574831032613.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574835218181.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574835218181.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574838665530.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574838665530.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574840567398.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574840567398.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574846246084.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574846246084.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574851929605.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574851929605.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574856410073.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574856410073.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574861668135.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574861668135.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574865529295.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574865529295.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574870469203.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574870469203.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574874755735.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574874755735.jpg" alt=""/>
+</a>
+</div>
+<div class="item" data-BigImg="/uploadfiles/retuimglist/1473574877738287.jpg">
+<a href="javascript:;">
+<img src="/uploadfiles/retuimglist/1473574877738287.jpg" alt=""/>
+</a>
+</div>
+</div>
+<script type="text/javascript">
+				    $('.owl-carousel').owlCarousel({
+				        loop: true,
+				        margin: 10,
+				        nav: true,
+				        navText: ["<", ">"],
+				        items: 4
+
+				    });
+				    var img = null;
+				    $(".Img").attr("src", $(".owl-carousel .item").eq(0).attr("data-BigImg"));
+				    $(".owl-carousel .item").click(function () {
+				        img = $(this).attr("data-BigImg");
+				        $(".Img").attr("src", img);
+				        console.log(img)
+				    })
+				</script>
+</div>
+<div class="about_body">
+<div class="detail_body">
+<div class="detail_head">
+<div class="detail_h">
+锦程：中国丝绸与丝绸之路</div>
+</div>
+<div class="detail_text">
+<p>展览地点：丝路馆</p>
+<p>展览时间：2016年9月5日 - 2028年3月1日</p>
+<p>策展部门：陈列保管部</p><p>联系方式：87032259</p><p style="text-align: left;"><br/></p><p style="text-align: left;">中国是世界丝绸的发源地，以发明植桑养蚕、缫丝织绸技术闻名于世，被称为“丝国”（Seres）。数千年来，中国丝绸以其独有的魅力、绚丽的色彩、浓郁的文化内涵，为中国文明谱写了灿烂篇章。同时丝绸催生了丝绸之路，作为丝绸之路的主角，丝绸产品及其生产技术和艺术成为丝绸之路上最重要的内容被传播到世界各地，为东西方文明互鉴做出了卓越的贡献。从史前走来的中国丝绸，与中华文明相伴相生，直至今日依然绚烂如花。展览以“锦程——中国丝绸与丝绸之路”为线索，共分为8个单元，以丝绸之路沿途出土的汉唐织物等精品文物，向您讲述中国丝绸走过的五千年光辉历程及其丝绸从遥远东方传播至西方的万里丝路。<br/><br/></p><p style="text-align: left;">二楼展览分为源起东方(史前时期)、周律汉韵（战国秦汉时期）、丝路大转折（魏晋南北朝时期）、兼容并蓄（隋唐五代时期）、南北异风（宋元辽金时期）5个单元，展示了从史前社会到宋元时期中国丝绸的历史及各个时期丝绸之路沿线东西文化的交流。</p><p style="text-align: center;"><br/><a target="_blank"><img src="/uploadfiles/exbietionimg/20180106164250674.jpg" alt=""/></a><br/><br/><a target="_blank"><img src="/uploadfiles/exbietionimg/20180106164251990.jpg" alt=""/><br/><br/><img src="/uploadfiles/exbietionimg/20180106164253446.jpg" alt=""/><br/><br/><img src="/uploadfiles/exbietionimg/20180106164255038.jpg" alt=""/><br/><br/><img src="/uploadfiles/exbietionimg/20180106164256740.jpg" alt=""/><br/></a><br/></p><p style="text-align: left;">三楼展览分为礼制煌煌(明清时期)、继往开来（近代）、时代新篇（当代）3个单元,展现从明清到当代的丝绸发展历程。其中明清丝绸展示漳绒、妆花缎等高档织物；反映封建礼制的清代龙袍、蟒袍、袍料、补子和明清官服、明清男女织绣服饰及晚清外销绸；通过蚕学馆首届毕业生题诗扇面、像景织物、美亚丝织厂绸样等民国实物，讲述20世纪20、30年代中国丝绸的近代工业化转变；通过20世纪50至70年代丝绸样本、意匠图小样稿及当代新型面料、数码织锦，展现改革开放前和20世纪80年代后的当代丝绸风采。</p><p style="text-align: center;"><br/><a target="_blank"><img src="/uploadfiles/exbietionimg/20180106164258243.jpg" alt=""/><br/><br/><img src="/uploadfiles/exbietionimg/20180106164300163.jpg" alt=""/><br/><br/><img src="/uploadfiles/exbietionimg/20180106164301883.jpg" alt=""/></a><br/><br/><a target="_blank"><img src="/uploadfiles/exbietionimg/20180106164303985.jpg" alt=""/><br/><br/><img src="/uploadfiles/exbietionimg/20180106164307076.jpg" alt=""/></a></p><p style="white-space: normal;"><br/><br/></p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160324062.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">延年益寿长葆子孙锦</p><p style="white-space: normal; text-align: center;">编号：0085　</p><p style="white-space: normal; text-align: center;">汉代（前206—公元220）</p><p style="white-space: normal; text-align: center;">尺寸：56.5厘米×14.5厘米</p><p style="white-space: normal; text-align: center;">新疆楼兰遗址出土</p><p style="white-space: normal; text-align: center;">新疆文物考古研究所捐赠</p><p style="white-space: normal;">此件织锦采用平纹经重组织织造，以绛红色经线作地，蓝、黄、绿、白等色经线显花，其中绿、白两色经线分区交替，是典型的汉式云气动物纹锦。其图案以穗状云气为骨架，其中穿插奔跑的神兽，能辨认的有龙、虎、鸟等图案，表现了人们想象中的天上仙境。在云气和动物纹间织有“延年益寿长葆子孙”八字铭文，寄托了人们对祈求长生、保佑子孙绵绵无极的渴望。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160402719.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">“长葆子孙”锦缘绢衣裤</p><p style="white-space: normal; text-align: center;">编号：2014.49.1</p><p style="white-space: normal; text-align: center;">汉代（前206—公元220）</p><p style="white-space: normal; text-align: center;">尺寸：通袖长165.5厘米，衣长121厘米，裤长108.5厘米</p><p style="white-space: normal;">此件锦缘绢衣和锦缘绢裤为一套，其中锦缘绢衣的正身由本色素绢制成，其袖口、下摆及衣襟处使用红地“长葆子孙”锦镶缝作缘；锦缘绢裤正身亦由本色素绢制成，裤脚镶缝蓝地“长葆子孙”锦作缘，虽然正身部分素绢脆化情况较为严重，但形制尚为完整。此套服装的款式与新疆尼雅遗址八号墓出土精绝国王所穿之锦缘褐袍及锦缘布裤十分类似，而从其所用锦缘来看，其组织结构均采用了汉代典型的经重平组织，图案的云气动物和铭文也具有典型的汉代风格。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160437953.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">“无极”锦</p><p style="white-space: normal; text-align: center;">编号：3268</p><p style="white-space: normal; text-align: center;">东汉晚期—晋（约公元1—3世纪）</p><p style="white-space: normal; text-align: center;">尺寸：29厘米×18厘米</p><p style="white-space: normal;">这是当时常见的云气动物纹锦，其中织有铭文，目前保留下来的有“无极”二字。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160452016.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">“恩泽”锦</p><p style="white-space: normal; text-align: center;">编号：3063</p><p style="white-space: normal; text-align: center;">东汉晚期—晋（约公元1—3世纪）</p><p style="white-space: normal; text-align: center;">尺寸：80厘米×25厘米</p><p style="white-space: normal;">此锦共由两块织物拼缝而成，其经线共有五色，并时有少量黄褐色丝线间隔，使之有雨丝之感。织锦采用连续的云气纹作骨架，有些地方还表现出了岩石的形象，云气之中分布着立鸟、羽人、身带豹斑的辟邪、神鹿和猛虎等神兽。其中织有铭文，目前保留下来的有“恩泽”“下岁大孰宜子孙富贵寿”等两段文字，表达了人们对长生的渴望和荫及子孙的观念。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160502110.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">团窠联珠翼马纹锦</p><p style="white-space: normal; text-align: center;">编号：2011.15.1</p><p style="white-space: normal; text-align: center;">唐代（618—907）</p><p style="white-space: normal; text-align: center;">尺寸：34厘米×47厘米</p><p style="white-space: normal;">此件残片为斜纹纬锦，目前残留有一个半的联珠团窠图案。其中外圈的联珠图案底色由深蓝、红两色构成，较为别致。团窠外装饰有十字宾花图案，团窠之中是一翼马纹样，翼马的原型是古希腊神话中海神波塞冬与美杜莎之子珀伽索斯（Pegasus），据说它的马蹄踩过的地方便有泉水涌出，诗人饮用后可获灵感。类似的翼马纹锦在埃及的安底诺伊、我国吐鲁番的阿拉沟等地也有出土。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160514157.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">立狮宝花纹锦</p><p style="white-space: normal; text-align: center;">编号：2731</p><p style="white-space: normal; text-align: center;">唐代（618—907）</p><p style="white-space: normal; text-align: center;">尺寸：29厘米×46厘米</p><p style="white-space: normal;">此件织锦虽然只有蓝黄两种色彩，但其图案极为华丽，以大窠花卉为环，环中是一站立的狮子，环外是花卉纹作宾花。这种花卉已具写实风格，枝叶繁茂， _花的造型总体如牡丹，但其中的花蕾却如石榴。花卉环中的动物纹样创自唐代初期，称为陵阳公样，是典型的将西域传入的团窠联珠环内的动物纹样与符合中国审美的花卉纹样相结合的产物。此件织锦采用辽式纬锦，而且其纹样已带有自由的写实风格，应是陵阳公样在唐代晚期流行的典型代表之一。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160525188.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">素罗单衣</p><p style="white-space: normal; text-align: center;">编号：1761</p><p style="white-space: normal; text-align: center;">南宋咸淳十年（1274）　</p><p style="white-space: normal; text-align: center;">尺寸：衣长120厘米，通袖长140厘米</p><p style="white-space: normal; text-align: center;">江西德安周氏墓出土</p><p style="white-space: normal;">此件单衣对襟、窄袖，长至膝下，两侧开约64厘米高的衩。衣身主体部分以深褐色素罗织物制成，领、襟及袖口处以浅黄色素罗织物缘边，宽约6厘米，领缘处还缝有宽约1厘米的窄边饰。尤为珍贵的是前门襟中部缝有一粒纽扣，用素罗织物制成，是目前发现我国最早的纽扣实物之一。这种款式或可称为“褙子”，是宋代青年女子常用的服装，《朱子语类》载：“褙子本婢妾之服，以其行直主母之背，故名褙子。后来习俗相承，遂为男女辨贵贱之服”，这是褙子由来的一种说法，后又逐渐发展为后妃、贵族的常服。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160539547.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">绒地绣寿</p><p style="white-space: normal; text-align: center;">编号：2850</p><p style="white-space: normal; text-align: center;">明代（1368—1644）</p><p style="white-space: normal; text-align: center;">尺寸：21厘米×21.5厘米</p><p style="white-space: normal;">该明代绣片以绛红色天鹅绒为地，以红、绿、蓝、白丝线采用平绣和钉金勾边技法，绣出灵芝、如意云纹，并以盘金绣法钉绣出“寿”字，寓“富贵长寿”之吉祥意。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160550938.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">紫地缂丝龙袍</p><p style="white-space: normal; text-align: center;">编号：1257</p><p style="white-space: normal; text-align: center;">清代（1616—1911）</p><p style="white-space: normal; text-align: center;">尺寸：衣长150厘米，通袖长192厘米</p><p style="white-space: normal;">该晚清龙袍为圆领，右衽大襟，马蹄袖，冰梅纹缘，曲水云龙纹领。整件衣身以缂丝工艺精心织制，采用通经回纬的技法，紫色地上以金线缂织出满地曲水“卍”字纹，并以捻金线缂出正龙和行龙共九条，其中前胸和后背各三，两肩各一，里襟一，并以石青、白色等丝线缂出云、仙鹤、花篮、扇子、洞箫、盘长、法螺等杂宝纹和火珠、蝙蝠等吉祥图案。</p><p style="white-space: normal;">&nbsp;</p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160604454.jpg" title="" alt=""/></p><p style="white-space: normal; text-align: center;">黑缎地刺绣虎头帽</p><p style="white-space: normal; text-align: center;">编号：0699</p><p style="white-space: normal; text-align: center;">尺寸：14.5厘米×13厘米</p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-align: center;"><img src="https://www.chinasilkmuseum.com/uploadfiles/2018/01/20180126160618798.jpg" title="" alt=""/>&nbsp;</p><p style="white-space: normal; text-align: center;">对龙对凤纹锦</p><p style="white-space: normal; text-align: center;">编号：1606-2</p><p style="white-space: normal; text-align: center;">战国（前475—前221）</p><p style="white-space: normal; text-align: center;">尺寸：13厘米×13厘米</p><p style="white-space: normal;">同类织锦在湖南长沙左家塘战国晚期墓中也有发现。从复原图案看，其主题为对龙、对凤和对虎纹样，中间穿插各种小型几何纹、杯纹和象征太阳的星纹。</p><p><br/></p><p>咨询热线：0571-87035150&nbsp;&nbsp;&nbsp;&nbsp;<br/></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="footer">
+<div class="m">
+<div class="footer_nav">
+<ul class="ul clearfix">
+<li><a href='/bwggk/index_3.aspx' class="nav_a">概况</a></li>
+<li><a href='/xwdtIR/list_9.aspx' class="nav_a">动态</a></li>
+<li><a href='/ngcxg/list_11.aspx' class="nav_a">活动</a></li>
+<li><a href='/zz/list_17.aspx' class="nav_a">展览</a></li>
+<li><a href='/zggd/list_21.aspx' class="nav_a">藏品</a></li>
+<li><a href='/jlt/list_33.aspx' class="nav_a">文创</a></li>
+<li><a href='/jdgs/index_279.aspx' class="nav_a">科研基地</a></li>
+<li><a href='/gjslzx/list_305.aspx' class="nav_a">相关机构</a></li>
+</ul>
+</div>
+<div class="footer_nav2">
+<ul class="ul clearfix">
+<li>
+<dl>
+<dd><a href='/bwggk/index_3.aspx'>关于国丝</a></dd>
+<dd><a href='/xsgk/list_26.aspx'>学术概况</a></dd>
+<dd>
+<a href='/gwgk/list_4.aspx?cid=628'>
+馆务公开
+</a>
+</dd>
+<dd><a href='/jgzc/list_5.aspx'>机构组成</a></dd>
+<dd><a href='/cgjyy/list_6.aspx'>参观及预约</a></dd>
+<dd><a href='/zcbwg/list_7.aspx'>支持国丝</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/xwdtIR/list_9.aspx">国丝公告</a></dd>
+<dd><a href="/cs/list_164.aspx">馆内新闻</a></dd>
+<dd><a href="/list_373.aspx">文博要闻</a></dd>
+<dd><a href="/cs/list_168.aspx">社会报道</a></dd>
+<dd><a href="/yg/list_13.aspx">活动预告</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/ngcxg/list_11.aspx">女红传习</a></dd>
+<dd><a href="/jz/list_15.aspx">经纶讲堂</a></dd>
+<dd><a href="/gszy/list_328.aspx">国丝之夜</a></dd>
+<dd><a href="/list_151.aspx">国丝研学</a></dd>
+<dd><a href="/gskt/list_319.aspx">国丝课堂</a></dd>
+<dd><a href="/sljxy/list_291.aspx">丝路进校园</a></dd>
+<dd><a href="/gsjr/list_292.aspx">国丝节日</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/zz/list_17.aspx">在展</a></dd>
+<dd><a href="/yz/list_18.aspx">已展</a></dd>
+<dd><a href="/jzNX/list_19.aspx">将展</a></dd>
+<dd><a href="/Cloudzl/list_367.aspx">云上展览</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/zggd/list_21.aspx">中国历代</a></dd>
+<dd><a href="/zgxd/list_22.aspx">中国当代</a></dd>
+<dd><a href="/xf/list_23.aspx">西方</a></dd>
+<dd><a href="/mzx/list_24.aspx">民族学</a></dd>
+<dd><a href="/list_302.aspx">其他</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href="/jlt/list_33.aspx">经纶堂</a></dd>
+<dd><a href="/jdwc/list_34.aspx">锦道</a></dd>
+<dd><a href="/list_300.aspx">微店</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd><a href='/jdgs/index_279.aspx'>基地概况</a></dd>
+<dd id="topId296"><a href="/gzzd/list_296.aspx">规章制度</a></dd>
+<dd id="topId297"><a href="/gzz/list_297.aspx">工作站</a></dd>
+<dd id="topId213"><a href="/kyxm/list_213.aspx">科研项目</a></dd>
+<dd id="topId211"><a href="/hzjl/list_211.aspx">交流合作</a></dd>
+<dd id="topId212"><a href="/jsfw/list_212.aspx">技术服务</a></dd>
+</dl>
+</li>
+<li>
+<dl>
+<dd id="topId305"><a href="/gjslzx/list_305.aspx">国际丝路中心</a></dd>
+<dd id="topId306"><a href="/bxfzzwh/list_306.aspx">博协服装设计专委会</a></dd>
+<dd id="topId307"><a href="/gjscxy/list_307.aspx">国际丝绸学院</a></dd>
+<dd id="topId308"><a href="/fylm/list_308.aspx">非遗联盟</a></dd>
+<dd id="topId309"><a href="/bwgf/list_309.aspx">博物工坊</a></dd>
+</dl>
+</li>
+</ul>
+</div>
+<div class="footer_share bdsharebuttonbox clearfix">
+<span class="footer_span4 gotop"></span>
+<span class="footer_span5 gotop"></span>
+</div>
+<div class="links">
+<a href='/wzdt/index_38.aspx' target="_blank">网站地图</a><em></em>
+<a href='/flsm/index_39.aspx' target="_blank">法律声明</a><em></em>
+<a href='/yqlj/list_40.aspx' target="_blank">友情链接</a><em></em>
+<a href='https://tongji.baidu.com/web/welcome/login' target="_blank">流量统计</a>
+</div>
+<div class="copyright">
+<span>© 2012 中国丝绸博物馆 版权所有</span>
+<span>
+<a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备05027391号-1 </a>
+DESIGNED BY <a href="http://www.wanhu.com.cn" target="_blank">Wanhu</a>.</span>
+<div>
+<p class="p1">浙公网安备：33019902000116<script type="text/javascript">document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript src='http://dcs.conac.cn/js/12/000/0000/40683746/CA120000000406837460002.js' type='text/javascript'%3E%3C/script%3E"));</script></p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    $(function () {
+
+        $('.gotop').click(function () {
+            $('html ,body').animate({ scrollTop: 0 }, 500);
+            return false;
+        });
+    });
+
+</script>
+<style type="text/css">
+	.copyright .p1{;padding-left: 25px;background:url(/uploadfiles/ii.png) no-repeat; color: #747474; display: inline-block;}
+	#imgConac{margin-left: 20px;}
+
+    #codeBg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background-color: rgba(0, 0, 0, 0.17);
+        z-index: 10;
+        top: 0;
+    }
+
+        #codeBg .codebox {
+            background: white;
+            width: 200px;
+            text-align: center;
+            padding: 20px 0;
+            margin: 140px auto;
+            border-radius: 8px;
+            position: relative;
+        }
+
+            #codeBg .codebox .close {
+                position: absolute;
+                font-size: 16px;
+                right: 12px;
+                top: 8px;
+                cursor: pointer;
+            }
+    #codeBg .codebox span{display: block;text-align: center;}
+
+</style>
+<div id="codeBg">
+<div class="codebox">
+<img src="/uploadfiles/2018/03/20180319134147716.jpg" />
+<span>关注我们</span>
+<i class="close">×</i>
+</div>
+</div>
+<script type="text/javascript">
+    $("#codeBg .codebox .close").click(function () {
+        $("#codeBg").css("display", "none");
+    });
+</script>
+<script>
+    var pagenum = '';
+    if (pagenum == "") {
+        $("#pageNum1").addClass("a_cur")
+    } else {
+        $("#pageNum" + pagenum).addClass("a_cur")
+    }
+
+
+
+    $(".Pages").find("a").each(function () {
+        var url = $(this).attr("href");
+        url = url.replace('.html', '');
+        if (url.indexOf("page") >= 0) {
+            var page = '';
+            var arr = url.split('_');
+            for (let i = 0; i < arr.length; i++) {
+                if (!isNaN(arr[i])) {
+                    page = arr[i]
+                }
+            }
+            var url2 = arr[0] + "_page_" + page + ".html";
+            $(this).attr("href", url2);
+        }
+    })
+	
+	$('img').bind('error', function () {
+		$(this).attr('src', '/uploadfiles/nopic.jpg');
+		$(this).hide()
+	});
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7f1971daeee2771c686d2ee8f9b361b4";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</body>
+</html>

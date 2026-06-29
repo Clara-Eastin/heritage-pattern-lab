@@ -1,0 +1,64 @@
+{
+  "museum": "中国国家博物馆",
+  "base_url": "https://www.chnmuseum.cn",
+  "audit_date": "2026-06-27",
+  "discovery_method": "官网导航遍历 + URL模式探测 + 分页边界验证(index_1~index_52)",
+  "collections": [
+    {
+      "name": "考古发掘品（馆藏精品）",
+      "url": "/zp/zpml/kgfjp/",
+      "pagination": "index.shtml (首页) + index_N.shtml (N=2..54)",
+      "valid_page_count": 54,
+      "last_valid_page_number": 54,
+      "last_valid_page_url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/index_54.shtml",
+      "first_invalid_page_number": 55,
+      "first_invalid_page_url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/index_55.shtml",
+      "pages_tested": [1, 2, 11, 12, 25, 35, 49, 50, 51, 52, 53, 54, 55],
+      "first_page_url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/index.shtml",
+      "links_per_page": 40,
+      "unique_artifacts_per_page": 20,
+      "actual_discovered_unique_urls": 1062,
+      "estimated_total_artifacts": 1062,
+      "cross_page_duplicates": 0,
+      "pagination_circular": false,
+      "discovery_status": "fully_enumerated",
+      "has_images": false,
+      "has_structured_fields": false,
+      "status": "活跃 — 54页已全量枚举，1062条唯一URL已保存至data/checkpoints/"
+    },
+    {
+      "name": "见证宏伟文物",
+      "url": "/zp/jzhww/",
+      "type": "专题页面（非分页目录）",
+      "links": 6,
+      "has_images": false,
+      "status": "仅6条链接，部分指向kgfjp"
+    },
+    {
+      "name": "馆藏精品(GBZP)",
+      "url": "/sp/gbzp/",
+      "type": "特别专题（视频/单页，非分页目录）",
+      "status": "无文物列表"
+    }
+  ],
+  "excluded_patterns": [
+    "/zp/zpml/ctq/", "/zp/zpml/sh/", "/zp/zpml/tcq/",
+    "/zp/zpml/qtq/", "/zp/zpml/yuqi/", "/zp/zpml/gbzp/",
+    "/zp/zpml/zh/", "/zp/zpml/tc/", "/zp/zpml/sf/",
+    "/zp/zpml/hh/"
+  ],
+  "note": "除kgfjp外，所有子类目URL均返回404。中国国家博物馆官网仅公开了1个分页文物目录。分页边界验证结果：第1-54页有效（第54页仅2条），第55页起返回404。全局唯一文物=1062件，已完整枚举并保存至data/checkpoints/。",
+  "image_conclusion": "经深度HTML检查（img/data-src/srcset/CSS bg/picture/JSON-LD/OG），详情页无文物图片，仅含网站UI装饰图。结论：官网详情页未公开可提取文物图片。",
+  "image_source_types": {
+    "official_original": "博物馆官网直接下载（当前为0）",
+    "wikimedia_matched": "通过QID/多字段匹配的Commons图片（置信度≥0.7）",
+    "external_reference": "低置信度外部匹配（仅供参考，不入模型）",
+    "unavailable": "无可用图片"
+  },
+  "data_categories": {
+    "seed_demo": {"prefix": "HP", "count": 112, "use": "仅演示/测试，默认不入正式统计"},
+    "wikidata_commons": {"prefix": "WD", "count": 43, "use": "正式分析（有真实图片）"},
+    "official_crawl": {"prefix": "NM", "count": 30, "use": "正式分析（元数据，待匹配图片）"},
+    "legacy_crawl": {"prefix": "A", "count": 4, "use": "已修复museum_id，待重新采集覆盖"}
+  }
+}

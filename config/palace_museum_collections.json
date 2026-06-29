@@ -1,0 +1,307 @@
+{
+  "museum": "故宫博物院",
+  "museum_id": "M007",
+  "base_url": "https://www.dpm.org.cn",
+  "digital_collection_url": "https://digicol.dpm.org.cn",
+  "audit_date": "2026-06-28",
+  "audit_method": "API逆向分析（list.js） + 端点实测核验",
+  "api": {
+    "query_list": {
+      "url": "/cultural/queryList",
+      "method": "POST",
+      "content_type": "application/json;charset=utf-8",
+      "payload": {
+        "page": "int"
+      },
+      "pagesize": 32,
+      "total_records": 153474,
+      "total_pages": 4797,
+      "last_page_items": 2
+    },
+    "detail_page": {
+      "url": "/cultural/detail",
+      "method": "GET",
+      "params": {
+        "id": "uuid"
+      }
+    },
+    "categories": {
+      "url": "/categoryList",
+      "method": "POST",
+      "response_wrapper": {
+        "code": "str",
+        "msg": "str",
+        "result": "list"
+      }
+    },
+    "dynasties": {
+      "url": "/dynastyList",
+      "method": "POST",
+      "response_wrapper": {
+        "code": "str",
+        "msg": "str",
+        "result": "list"
+      }
+    }
+  },
+  "item_fields": {
+    "uuid": "string (PK)",
+    "name": "string",
+    "categoryName": "string (English category)",
+    "culturalRelicNo": "string (藏品编号，如 故00156347)",
+    "dynastyName": "string (可为空)",
+    "hasImage": "int (0/1)",
+    "centerImage": "string (COS URL)",
+    "centerImgWidth": "int",
+    "centerImgHeight": "int"
+  },
+  "image": {
+    "cdn_base": "https://shuziwenwu-1259446244.cos.ap-beijing.myqcloud.com/relic/",
+    "format": "JPEG (推测)",
+    "authentication": "无（直接URL访问）",
+    "thumbnail_policy": "未知（可能需要URL参数）"
+  },
+  "categories": [
+    {
+      "id": 17,
+      "name": "绘画",
+      "enName": "Paintings"
+    },
+    {
+      "id": 16,
+      "name": "法书",
+      "enName": "Calligraphy"
+    },
+    {
+      "id": 1,
+      "name": "碑帖",
+      "enName": "Rubbings"
+    },
+    {
+      "id": 5,
+      "name": "铜器",
+      "enName": "Bronze, Brass, and Copper"
+    },
+    {
+      "id": 15,
+      "name": "金银器",
+      "enName": "Gold and Silver"
+    },
+    {
+      "id": 9,
+      "name": "漆器",
+      "enName": "Lacquer"
+    },
+    {
+      "id": 10,
+      "name": "珐琅器",
+      "enName": "Enamels"
+    },
+    {
+      "id": 21,
+      "name": "玉石器",
+      "enName": "Jade"
+    },
+    {
+      "id": 14,
+      "name": "雕塑",
+      "enName": "Sculpture"
+    },
+    {
+      "id": 6,
+      "name": "陶瓷",
+      "enName": "Ceramics"
+    },
+    {
+      "id": 4,
+      "name": "织绣",
+      "enName": "Textiles"
+    },
+    {
+      "id": 3,
+      "name": "雕刻工艺",
+      "enName": "Carvings"
+    },
+    {
+      "id": 23,
+      "name": "其他工艺",
+      "enName": "Other Crafts"
+    },
+    {
+      "id": 7,
+      "name": "文具",
+      "enName": "Scholar's Tools"
+    },
+    {
+      "id": 20,
+      "name": "生活用具",
+      "enName": "Articles for Daily Life"
+    },
+    {
+      "id": 12,
+      "name": "钟表仪器",
+      "enName": "Timepieces and Instruments"
+    },
+    {
+      "id": 11,
+      "name": "珍宝",
+      "enName": "Jewelry and Decoration"
+    },
+    {
+      "id": 19,
+      "name": "宗教文物",
+      "enName": "Religious Artefacts"
+    },
+    {
+      "id": 22,
+      "name": "武备仪仗",
+      "enName": "Arms, Armor and Ceremonial Articles"
+    },
+    {
+      "id": 2,
+      "name": "帝后玺册",
+      "enName": "Imperial Seals and Albums"
+    },
+    {
+      "id": 18,
+      "name": "铭刻",
+      "enName": "Epigraphs and Inscriptions"
+    },
+    {
+      "id": 25,
+      "name": "外国文物",
+      "enName": "International Items"
+    },
+    {
+      "id": 24,
+      "name": "其他文物",
+      "enName": "Other Artefacts"
+    },
+    {
+      "id": 8,
+      "name": "古籍文献",
+      "enName": "Historical Documents and Rare Books"
+    },
+    {
+      "id": 13,
+      "name": "古建藏品",
+      "enName": "Architectural Fragments, Models and Interiors"
+    }
+  ],
+  "dynasties": [
+    {
+      "id": 1263,
+      "name": "新石器时代",
+      "enName": "Neolithic Age"
+    },
+    {
+      "id": 1264,
+      "name": "夏",
+      "enName": "Xia dynasty"
+    },
+    {
+      "id": 1265,
+      "name": "商",
+      "enName": "Shang dynasty"
+    },
+    {
+      "id": 1266,
+      "name": "周",
+      "enName": "Zhou dynasty"
+    },
+    {
+      "id": 1267,
+      "name": "春秋",
+      "enName": "Spring and Autumn Period"
+    },
+    {
+      "id": 1268,
+      "name": "战国",
+      "enName": "Warring States Period"
+    },
+    {
+      "id": 1269,
+      "name": "秦",
+      "enName": "Qin dynasty"
+    },
+    {
+      "id": 1270,
+      "name": "汉",
+      "enName": "Han dynasty"
+    },
+    {
+      "id": 1272,
+      "name": "三国",
+      "enName": "Three Kingdoms"
+    },
+    {
+      "id": 1273,
+      "name": "晋",
+      "enName": "Jin dynasty（265-420）"
+    },
+    {
+      "id": 1274,
+      "name": "南北朝",
+      "enName": "Northern and Southern Dynasties"
+    },
+    {
+      "id": 1275,
+      "name": "隋",
+      "enName": "Sui dynasty"
+    },
+    {
+      "id": 1276,
+      "name": "唐",
+      "enName": "Tang dynasty"
+    },
+    {
+      "id": 1277,
+      "name": "五代十国",
+      "enName": "Five Dynasties and Ten States"
+    },
+    {
+      "id": 1278,
+      "name": "辽",
+      "enName": "Liao Dynasty"
+    },
+    {
+      "id": 1280,
+      "name": "宋",
+      "enName": "Song dynasty"
+    },
+    {
+      "id": 1281,
+      "name": "金",
+      "enName": "Jin dynasty（1115-1234）"
+    },
+    {
+      "id": 1282,
+      "name": "元",
+      "enName": "Yuan dynasty"
+    },
+    {
+      "id": 1283,
+      "name": "明",
+      "enName": "Ming dynasty"
+    },
+    {
+      "id": 1284,
+      "name": "清",
+      "enName": "Qing dynasty"
+    },
+    {
+      "id": 1285,
+      "name": "近现代",
+      "enName": "Modern"
+    }
+  ],
+  "accessibility": {
+    "authentication_required": false,
+    "captcha": false,
+    "login_required": false,
+    "rate_limiting_observed": false,
+    "robots_txt": "404",
+    "api_stable": true,
+    "restrictions": "无已知限制；公开JSON API"
+  }
+}

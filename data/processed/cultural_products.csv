@@ -1,0 +1,8 @@
+﻿product_id,product_name,museum_or_brand,product_category,related_motif,price,product_shape,design_layout,image_url,image_path,local_image_path,source_url,adaptation_label,crawl_time
+CP001,冰箱贴/徽章/杯垫设计案例,故宫博物院,冰箱贴/徽章/杯垫,动物纹,29,中心型,居中,,assets/motifs/motif_1.svg,assets/motifs/motif_1.svg,https://www.dpm.org.cn/,demo_reference,2026-06-22 13:58:13
+CP002,丝巾/胶带/包装纸设计案例,上海博物馆,丝巾/胶带/包装纸,植物纹,47,连续型,满铺,,assets/motifs/motif_2.svg,assets/motifs/motif_2.svg,https://www.shanghaimuseum.net/,demo_reference,2026-06-22 13:58:13
+CP003,书签/手环/边饰设计案例,中国国家博物馆,书签/手环/边饰,几何纹,65,带状,边框,,assets/motifs/motif_3.svg,assets/motifs/motif_3.svg,https://www.chnmuseum.cn/,demo_reference,2026-06-22 13:58:13
+CP004,盲盒/挂件/玩偶设计案例,陕西历史博物馆,盲盒/挂件/玩偶,人物故事纹,83,立体,造型抽象,,assets/motifs/motif_4.svg,assets/motifs/motif_4.svg,https://www.sxhm.com/,demo_reference,2026-06-22 13:58:13
+CP005,帆布包/服饰/笔记本设计案例,秦始皇帝陵博物院,帆布包/服饰/笔记本,文字吉祥纹,101,大面积,平铺,,assets/motifs/motif_5.svg,assets/motifs/motif_5.svg,https://www.bmy.com.cn/,demo_reference,2026-06-22 13:58:13
+CP006,数字壁纸/海报设计案例,湖北省博物馆,数字壁纸/海报,山水自然纹,119,数字,动态壁纸,,assets/motifs/motif_6.svg,assets/motifs/motif_6.svg,https://www.hbww.org.cn/,demo_reference,2026-06-22 13:58:13
+CP007,拼图/画册/教育卡片设计案例,南京博物院,拼图/画册/教育卡片,复合纹样,137,叙事,章节叙事,,assets/motifs/motif_1.svg,assets/motifs/motif_1.svg,https://www.njmuseum.com/,demo_reference,2026-06-22 13:58:13

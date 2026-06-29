@@ -1,0 +1,14 @@
+{
+  "version": "fusion-v1",
+  "weights": {
+    "qwen_visual": 0.5,
+    "description_match": 0.25,
+    "keyword_rule": 0.1,
+    "cluster_consistency": 0.15
+  },
+  "thresholds": {
+    "high": 0.8,
+    "medium": 0.6,
+    "low": 0.4
+  }
+}
