@@ -15,7 +15,12 @@ from src.models.indices import compute_custom_indices
 from src.models.motif_recommend import get_recommendable_pool, recommend_similar_artifacts
 from src.visualization.charts import heatmap, violin_plot
 from src.visualization.components import (
-    ai_result_panel, cached_frames, load_css, page_intro, sidebar_filters,
+    ai_result_panel,
+    cached_frames,
+    load_css,
+    page_intro,
+    sidebar_filters,
+    uploaded_ai_interpretation_panel,
 )
 from src.visualization.theme import PALETTE, plotly_layout
 
@@ -38,37 +43,84 @@ with st.expander("上传新文物图片进行AI全流程分析", expanded=False)
 
 # ── 上传优先展示 ──
 ca = get_current_artifact()
+
 if has_uploaded_artifact():
-    st.success(f"当前分析文物（上传）：{ca['artifact_name']}（{ca['dynasty_group']}）")
+    st.success(
+        f"当前分析文物（上传）："
+        f"{ca['artifact_name']}（{ca['dynasty_group']}）"
+    )
+
     left, right = st.columns([0.6, 1.4])
+
     with left:
         img = get_artifact_image()
+
         if img:
             st.image(img, use_container_width=True)
-    with right:
-        # Feature Radar
-        fr = ca.get("feature_result", {})
-        dims = ["纹样复杂度", "对称性", "纹样密度", "色彩丰富度", "结构规律性"]
-        vals = [fr.get("complexity_score", 0.5), fr.get("symmetry_score", 0.5),
-                fr.get("pattern_density", 0.5), fr.get("color_entropy", 0.5), fr.get("texture_richness", 0.5)]
-        fig_fr = go.Figure(go.Scatterpolar(
-            r=vals + [vals[0]], theta=dims + [dims[0]],
-            fill="toself", fillcolor="rgba(48,75,74,0.18)",
-            line=dict(color=PALETTE["cinnabar"], width=2.5),
-            marker=dict(size=6, color=PALETTE["cinnabar"]),
-            hovertemplate="%{theta}：%{r:.3f}<extra></extra>",
-        ))
-        fig_fr.update_layout(**plotly_layout("纹样视觉特征（Feature Radar）"),
-                             polar=dict(radialaxis=dict(range=[0, 1], showticklabels=False)), showlegend=False)
-        st.plotly_chart(fig_fr, width="stretch")
 
-        # AI报告
-        report = ca.get("report", {})
-        if report:
-            cols = st.columns(3)
-            cols[0].markdown(f"**主纹样**：{report.get('主纹样','?')}")
-            cols[1].markdown(f"**主色调**：{report.get('主色调','?')}")
-            cols[2].markdown(f"**推荐文创**：{report.get('推荐文创方向','?')}")
+    with right:
+        fr = ca.get("feature_result", {})
+
+        dims = [
+            "纹样复杂度",
+            "对称性",
+            "纹样密度",
+            "色彩丰富度",
+            "结构规律性",
+        ]
+
+        vals = [
+            fr.get("complexity_score", 0.5),
+            fr.get("symmetry_score", 0.5),
+            fr.get("pattern_density", 0.5),
+            fr.get("color_entropy", 0.5),
+            fr.get("texture_richness", 0.5),
+        ]
+
+        fig_fr = go.Figure(
+            go.Scatterpolar(
+                r=vals + [vals[0]],
+                theta=dims + [dims[0]],
+                fill="toself",
+                fillcolor="rgba(48,75,74,0.18)",
+                line=dict(
+                    color=PALETTE["cinnabar"],
+                    width=2.5,
+                ),
+                marker=dict(
+                    size=6,
+                    color=PALETTE["cinnabar"],
+                ),
+                hovertemplate=(
+                    "%{theta}：%{r:.3f}<extra></extra>"
+                ),
+            )
+        )
+
+        fig_fr.update_layout(
+            **plotly_layout(
+                "纹样视觉特征（Feature Radar）"
+            ),
+            polar=dict(
+                radialaxis=dict(
+                    range=[0, 1],
+                    showticklabels=False,
+                )
+            ),
+            showlegend=False,
+        )
+
+        st.plotly_chart(
+            fig_fr,
+            width="stretch",
+        )
+
+    uploaded_ai_interpretation_panel(
+        ca,
+        title="AI 纹样识别与视觉解读",
+        mode="feature",
+    )
+
     st.divider()
 
 # ── 数据库搜索与选择 ──

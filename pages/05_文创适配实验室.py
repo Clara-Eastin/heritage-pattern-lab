@@ -14,7 +14,11 @@ from src.models.global_artifact_state import (
 from src.models.adaptation import score_adaptation
 from src.models.indices import compute_custom_indices
 from src.visualization.components import (
-    cached_frames, load_css, page_intro, sidebar_filters,
+    cached_frames,
+    load_css,
+    page_intro,
+    sidebar_filters,
+    uploaded_ai_interpretation_panel,
 )
 from src.visualization.theme import PALETTE, plotly_layout
 
@@ -36,31 +40,82 @@ with st.expander("上传新文物图片进行AI全流程分析", expanded=False)
 
 # ── 上传优先展示 ──
 ca = get_current_artifact()
+
 if has_uploaded_artifact():
-    st.success(f"当前分析文物（上传）：{ca['artifact_name']}（{ca['dynasty_group']}）")
+    st.success(
+        f"当前分析文物（上传）："
+        f"{ca['artifact_name']}（{ca['dynasty_group']}）"
+    )
+
     col1, col2 = st.columns([0.55, 1.45])
+
     with col1:
         img = get_artifact_image()
+
         if img:
-            st.image(img, use_container_width=True)
-        report = ca.get("report", {})
-        if report:
-            st.markdown(f"**主纹样**：{report.get('主纹样','?')}")
-            st.markdown(f"**推荐文创**：{report.get('推荐文创方向','?')}")
+            st.image(
+                img,
+                use_container_width=True,
+            )
+
     with col2:
         dr = ca.get("design_result", {})
-        dims, vals = list(dr.keys()), list(dr.values())
-        if dims:
-            fig_dr = go.Figure(go.Scatterpolar(
-                r=vals + [vals[0]], theta=dims + [dims[0]],
-                fill="toself", fillcolor="rgba(163,58,43,0.15)",
-                line=dict(color=PALETTE["cinnabar"], width=2.5),
-                marker=dict(size=6, color=PALETTE["cinnabar"]),
-                hovertemplate="%{theta}：%{r:.3f}<extra></extra>",
-            ))
-            fig_dr.update_layout(**plotly_layout("Design Radar — 产品适配评估"),
-                                 polar=dict(radialaxis=dict(range=[0, max(vals)*1.15], showticklabels=False)), showlegend=False)
-            st.plotly_chart(fig_dr, width="stretch")
+
+        dims = list(dr.keys())
+        vals = list(dr.values())
+
+        if dims and vals:
+            fig_dr = go.Figure(
+                go.Scatterpolar(
+                    r=vals + [vals[0]],
+                    theta=dims + [dims[0]],
+                    fill="toself",
+                    fillcolor="rgba(163,58,43,0.15)",
+                    line=dict(
+                        color=PALETTE["cinnabar"],
+                        width=2.5,
+                    ),
+                    marker=dict(
+                        size=6,
+                        color=PALETTE["cinnabar"],
+                    ),
+                    hovertemplate=(
+                        "%{theta}：%{r:.3f}<extra></extra>"
+                    ),
+                )
+            )
+
+            radar_max = max(vals) * 1.15 if vals else 1.0
+
+            fig_dr.update_layout(
+                **plotly_layout(
+                    "Design Radar — 产品适配评估"
+                ),
+                polar=dict(
+                    radialaxis=dict(
+                        range=[0, radar_max],
+                        showticklabels=False,
+                    )
+                ),
+                showlegend=False,
+            )
+
+            st.plotly_chart(
+                fig_dr,
+                width="stretch",
+            )
+        else:
+            st.info(
+                "当前上传文物尚未生成文创适配评分。",
+                icon=":material/info:",
+            )
+
+    uploaded_ai_interpretation_panel(
+        ca,
+        title="AI 文物解读与设计转化",
+        mode="design",
+    )
+
     st.divider()
 
 # ── 数据库文物搜索与选择 ──

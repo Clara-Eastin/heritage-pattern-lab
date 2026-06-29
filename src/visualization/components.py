@@ -443,6 +443,239 @@ def ai_scope_summary(frames: dict[str, pd.DataFrame], artifact_ids: set[str] | N
         "label_counts": label_counts,
         "latest_time": predictions["created_at"].max() if "created_at" in predictions.columns and not predictions.empty else "",
     }
+def uploaded_ai_interpretation_panel(
+    artifact_state: dict[str, object],
+    *,
+    title: str = "AI 文物解读",
+    mode: str = "feature",
+) -> None:
+    """展示用户上传文物的完整 AI 识别与解读结果。"""
+
+    ai_result = artifact_state.get("ai_result", {}) or {}
+    motif_result = artifact_state.get("motif_result", {}) or {}
+    report = artifact_state.get("report", {}) or {}
+
+    if not isinstance(ai_result, dict):
+        ai_result = {}
+
+    if not isinstance(motif_result, dict):
+        motif_result = {}
+
+    if not isinstance(report, dict):
+        report = {}
+
+    status = str(ai_result.get("status", "")).strip().lower()
+
+    if status == "failed":
+        error_message = (
+            ai_result.get("error")
+            or ai_result.get("error_message")
+            or "未知错误"
+        )
+
+        st.error(
+            f"AI 文物解读失败：{error_message}",
+            icon=":material/error:",
+        )
+        return
+
+    if not report and not ai_result and not motif_result:
+        st.info(
+            "当前上传文物尚未生成 AI 解读结果，请重新执行 AI 全流程分析。",
+            icon=":material/info:",
+        )
+        return
+
+    with st.container(border=True):
+        st.markdown(f"#### {title}")
+
+        artifact_type = (
+            report.get("文物类别")
+            or report.get("器物类型")
+            or ai_result.get("artifact_form")
+            or ai_result.get("artifact_type")
+            or "未识别"
+        )
+
+        subject_theme = (
+            report.get("画面题材")
+            or report.get("题材")
+            or ai_result.get("subject_themes")
+            or ai_result.get("subject_theme")
+            or "未识别"
+        )
+
+        primary_motif = (
+            report.get("主纹样")
+            or motif_result.get("primary_motif")
+            or ai_result.get("primary_motif")
+            or "未识别"
+        )
+
+        dominant_color = (
+            report.get("主色调")
+            or ai_result.get("dominant_color")
+            or ai_result.get("main_color")
+            or "未识别"
+        )
+
+        summary_columns = st.columns(4)
+
+        summary_columns[0].markdown(
+            f"**文物类别**  \n{artifact_type}"
+        )
+        summary_columns[1].markdown(
+            f"**画面题材**  \n{subject_theme}"
+        )
+        summary_columns[2].markdown(
+            f"**主纹样**  \n{primary_motif}"
+        )
+        summary_columns[3].markdown(
+            f"**主色调**  \n{dominant_color}"
+        )
+
+        art_description = str(
+            report.get("艺术风格描述")
+            or report.get("艺术风格")
+            or ai_result.get("artistic_description")
+            or ai_result.get("style_description")
+            or ""
+        ).strip()
+
+        overall_reasoning = str(
+            ai_result.get("overall_reasoning")
+            or ai_result.get("reasoning")
+            or report.get("综合解读")
+            or report.get("AI解读")
+            or ""
+        ).strip()
+
+        if art_description or overall_reasoning:
+            st.divider()
+            st.markdown("##### 艺术风格与视觉解读")
+
+            if art_description:
+                st.markdown(art_description)
+
+            if (
+                overall_reasoning
+                and overall_reasoning != art_description
+            ):
+                st.markdown(
+                    f"""
+                    <div class="note-box">
+                    <strong>AI 视觉判断依据：</strong><br/>
+                    {overall_reasoning}
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+        labels = motif_result.get("labels", {})
+
+        if isinstance(labels, list):
+            converted_labels: dict[str, object] = {}
+
+            for item in labels:
+                if isinstance(item, dict):
+                    label_name = (
+                        item.get("label")
+                        or item.get("motif")
+                        or item.get("name")
+                    )
+                    confidence = (
+                        item.get("confidence")
+                        or item.get("score")
+                    )
+
+                    if label_name:
+                        converted_labels[str(label_name)] = confidence
+
+            labels = converted_labels
+
+        if mode == "feature" and isinstance(labels, dict) and labels:
+            st.markdown("##### 纹样识别结果")
+
+            label_items = list(labels.items())
+            label_columns = st.columns(min(3, len(label_items)))
+
+            for index, (label, confidence) in enumerate(label_items):
+                try:
+                    confidence_value = float(confidence)
+
+                    if confidence_value <= 1:
+                        confidence_text = f"{confidence_value:.0%}"
+                    else:
+                        confidence_text = f"{confidence_value:.1f}"
+                except (TypeError, ValueError):
+                    confidence_text = "未记录"
+
+                with label_columns[index % len(label_columns)]:
+                    st.metric(
+                        label=str(label),
+                        value=confidence_text,
+                    )
+
+        recommendation = str(
+            report.get("推荐文创方向")
+            or report.get("文创建议")
+            or ai_result.get("creative_recommendation")
+            or ""
+        ).strip()
+
+        if mode == "design":
+            st.markdown("##### 文创设计转化建议")
+
+            if recommendation:
+                st.info(
+                    recommendation,
+                    icon=":material/lightbulb:",
+                )
+            else:
+                st.info(
+                    "当前尚未生成具体文创方向。",
+                    icon=":material/info:",
+                )
+
+        elif mode == "feature" and recommendation:
+            with st.expander("查看简要文创方向", expanded=False):
+                st.markdown(recommendation)
+
+        model_name = (
+            ai_result.get("model_name")
+            or ai_result.get("model")
+            or "qwen3-vl-plus"
+        )
+
+        usage = ai_result.get("usage", {})
+
+        tokens = (
+                ai_result.get("tokens")
+                or ai_result.get("total_tokens")
+        )
+
+        if not tokens and isinstance(usage, dict):
+            tokens = usage.get("total_tokens")
+
+        elapsed = (
+            ai_result.get("elapsed")
+            or ai_result.get("elapsed_seconds")
+        )
+
+        caption_parts = [f"识别模型：{model_name}"]
+
+        if tokens:
+            caption_parts.append(f"Token 消耗：{tokens}")
+
+        if elapsed is not None:
+            try:
+                caption_parts.append(
+                    f"分析耗时：{float(elapsed):.1f} 秒"
+                )
+            except (TypeError, ValueError):
+                pass
+
+        st.caption("｜".join(caption_parts))
 
 
 def ai_result_panel(
