@@ -129,25 +129,37 @@ def standardize_motif_label(df: pd.DataFrame) -> pd.DataFrame:
         df["display_motif"] = "无图像数据"
     return df
 
-
 # ═══════════════════════════════════════════════════════════
-# 全局筛选状态（st.cache_resource 单例，跨所有页面共享）
+# 全局筛选状态（使用 Session State，在同一用户的多个页面间共享）
 # ═══════════════════════════════════════════════════════════
 
-@st.cache_resource
-def _global_filter_state() -> dict:
-    """返回跨页面共享的筛选状态 dict。st.cache_resource 确保所有页面拿到同一个对象。"""
-    return {"dynasties": [], "motifs": [], "options_loaded": False}
+def _global_filter_state() -> dict[str, object]:
+    """返回当前用户会话中的全局筛选状态。"""
+    state_key = "_global_filter_state"
+
+    if state_key not in st.session_state:
+        st.session_state[state_key] = {
+            "dynasties": [],
+            "motifs": [],
+            "dynasty_options": [],
+            "motif_options": [],
+            "options_loaded": False,
+        }
+
+    return st.session_state[state_key]
 
 
 def _ensure_filter_options() -> None:
-    """确保筛选选项已计算并缓存（只跑一次）。"""
+    """确保当前会话已经加载朝代和纹样筛选选项。"""
     state = _global_filter_state()
-    if state["options_loaded"]:
+
+    if state.get("options_loaded", False):
         return
-    d, m = _compute_filter_options()
-    st.session_state._filter_dynasty_options = d
-    st.session_state._filter_motif_options = m
+
+    dynasty_options, motif_options = _compute_filter_options()
+
+    state["dynasty_options"] = dynasty_options
+    state["motif_options"] = motif_options
     state["options_loaded"] = True
 
 
@@ -156,69 +168,93 @@ def sidebar_filters(
     key_prefix: str = "global",
     return_context: bool = False,
 ) -> pd.DataFrame | tuple[pd.DataFrame, dict[str, object]]:
-    """全局筛选器 — 所有页面侧边栏渲染。
-
-    使用 st.cache_resource 单例存储选中值，彻底解决跨页面丢失。
-    """
+    """渲染跨页面共享的侧边栏筛选器。"""
     merged = standardize_dynasty(merged)
+
     _ensure_filter_options()
     state = _global_filter_state()
+
+    dynasty_options = list(state.get("dynasty_options", []))
+    motif_options = list(state.get("motif_options", []))
 
     st.sidebar.markdown("### 全局筛选")
     st.sidebar.caption("选择后所有页面自动沿用，无需重复筛选。")
 
-    # 每页面用独立的 widget key，从共享 state 初始化
+    # 每个页面使用独立组件 key，但默认值来自同一会话的共享状态。
     dk = f"{key_prefix}_dynasty"
     mk = f"{key_prefix}_motif"
-    if dk not in st.session_state:
-        st.session_state[dk] = list(state["dynasties"])
-    if mk not in st.session_state:
-        st.session_state[mk] = list(state["motifs"])
+    clear_key = f"{key_prefix}_clear_filters"
 
-    st.sidebar.multiselect(
-        "朝代/时期",
-        options=st.session_state._filter_dynasty_options,
-        key=dk,
-        help="选择要分析的朝代或历史时期",
-    )
-    st.sidebar.multiselect(
-        "AI 纹样类别",
-        options=st.session_state._filter_motif_options,
-        key=mk,
-        help="选择 AI 识别的纹样类别",
-    )
-
-    # widget → 共享 state
-    state["dynasties"] = list(st.session_state.get(dk, []))
-    state["motifs"] = list(st.session_state.get(mk, []))
-
-    if st.sidebar.button("清空全部筛选"):
+    # 清空操作必须放在创建筛选组件之前，避免组件创建后再修改其状态。
+    if st.sidebar.button("清空全部筛选", key=clear_key):
         state["dynasties"] = []
         state["motifs"] = []
         st.session_state[dk] = []
         st.session_state[mk] = []
         st.rerun()
 
-    # 应用筛选（使用共享 state）
+    if dk not in st.session_state:
+        st.session_state[dk] = [
+            value
+            for value in state.get("dynasties", [])
+            if value in dynasty_options
+        ]
+
+    if mk not in st.session_state:
+        st.session_state[mk] = [
+            value
+            for value in state.get("motifs", [])
+            if value in motif_options
+        ]
+
+    selected_dynasties = st.sidebar.multiselect(
+        "朝代/时期",
+        options=dynasty_options,
+        key=dk,
+        help="选择要分析的朝代或历史时期",
+    )
+
+    selected_motifs = st.sidebar.multiselect(
+        "AI 纹样类别",
+        options=motif_options,
+        key=mk,
+        help="选择 AI 识别的纹样类别",
+    )
+
+    # 保存当前用户选择，在同一会话的不同页面之间复用。
+    state["dynasties"] = list(selected_dynasties)
+    state["motifs"] = list(selected_motifs)
+
     filtered = merged.copy()
-    sd = state["dynasties"]
-    sm = state["motifs"]
 
-    if sd and "dynasty_group" in filtered.columns:
-        filtered = filtered[filtered["dynasty_group"].isin(sd)]
+    if selected_dynasties and "dynasty_group" in filtered.columns:
+        filtered = filtered[
+            filtered["dynasty_group"].isin(selected_dynasties)
+        ]
 
-    if sm:
+    if selected_motifs:
         motif_col = next(
-            (c for c in ["ai_primary_motif", "motif_family"] if c in filtered.columns),
+            (
+                column
+                for column in ["ai_primary_motif", "motif_family"]
+                if column in filtered.columns
+            ),
             None,
         )
+
         if motif_col:
-            filtered = filtered[filtered[motif_col].astype(str).isin(sm)]
+            filtered = filtered[
+                filtered[motif_col].astype(str).isin(selected_motifs)
+            ]
 
     st.sidebar.caption(f"当前筛选记录：{len(filtered)} 件")
-    context: dict[str, object] = {}
-    return (filtered, context) if return_context else filtered
 
+    context: dict[str, object] = {
+        "dynasties": list(selected_dynasties),
+        "motifs": list(selected_motifs),
+    }
+
+    return (filtered, context) if return_context else filtered
 
 def artifact_options(frame: pd.DataFrame) -> list[str]:
     return [
